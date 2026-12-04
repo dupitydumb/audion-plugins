@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-04T17:16:14.513Z",
+  "updated_at": "2026-12-04T17:25:17.041Z",
   "plugins": [
     {
       "manifest": {
@@ -294,7 +294,7 @@
     {
       "manifest": {
         "name": "Plex Search",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "You",
         "description": "Browse and stream music from your Plex Media Server",
         "repo": "https://github.com/dupitydumb/Plex-Search",
@@ -310,7 +310,7 @@
           "storage:local"
         ],
         "ui_slots": null,
-        "icon": null,
+        "icon": "lg-65e4e7b1e7202-Plex.png",
         "homepage": "https://github.com/dupitydumb/Plex-Search",
         "category": "library",
         "tags": [
@@ -328,7 +328,7 @@
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Plex-Search/main/plugin.json",
       "stars": 0,
       "downloads": 0,
-      "lastUpdated": "2026-02-18T04:37:59Z"
+      "lastUpdated": "2026-12-04T17:22:38Z"
     },
     {
       "manifest": {
@@ -373,7 +373,7 @@
     {
       "manifest": {
         "name": "Radio Stream",
-        "version": "1.5.0",
+        "version": "1.5.1",
         "author": "You",
         "description": "Stream hundreds of live radio stations from around the world, grouped by region and country. Includes genre filtering, favorites, and custom station support.",
         "repo": "https://github.com/dupitydumb/Radio-Stream",
@@ -390,7 +390,7 @@
         "ui_slots": [
           "playerbar:menu"
         ],
-        "icon": null,
+        "icon": "radio.png",
         "homepage": "https://github.com/dupitydumb/Radio-Stream",
         "category": "utility",
         "tags": [
@@ -410,7 +410,7 @@
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Radio-Stream/main/plugin.json",
       "stars": 0,
       "downloads": 0,
-      "lastUpdated": "2026-11-24T13:22:29Z"
+      "lastUpdated": "2026-12-04T17:24:21Z"
     },
     {
       "manifest": {
