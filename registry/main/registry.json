@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-04T17:25:17.041Z",
+  "updated_at": "2026-12-05T19:52:52.664Z",
   "plugins": [
     {
       "manifest": {
@@ -452,6 +452,42 @@
     },
     {
       "manifest": {
+        "name": "SoundCloud",
+        "version": "1.0.1",
+        "author": "Audion Community",
+        "description": "Search SoundCloud tracks, albums, and artists and stream full progressive/HLS audio via Audion stream and metadata providers.",
+        "repo": "https://github.com/dupitydumb/soundcloud-stream",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/soundcloud-stream/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "network:fetch",
+          "storage:local",
+          "player:control"
+        ],
+        "ui_slots": null,
+        "icon": "soundcloud.png",
+        "homepage": "https://github.com/dupitydumb/soundcloud-stream",
+        "category": "utility",
+        "tags": [
+          "soundcloud",
+          "streaming",
+          "metadata",
+          "search"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/soundcloud-stream",
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/soundcloud-stream/main/plugin.json",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-12-05T19:51:57Z"
+    },
+    {
+      "manifest": {
         "name": "Spotify Converter",
         "version": "2.0.6",
         "author": "Audion Team",
@@ -526,7 +562,7 @@
     {
       "manifest": {
         "name": "YouTube Music",
-        "version": "1.6.3",
+        "version": "1.6.4",
         "author": "Audion Community",
         "description": "YouTube Music client with personalized Home, mood feeds, studio prioritization, URL import, and Spotify-to-YouTube Music playlist converter. Uses InnerTube API (WEB_REMIX) + stream fallback chain.",
         "repo": "https://github.com/dupitydumb/youtub-music",
@@ -571,7 +607,7 @@
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/youtub-music/main/plugin.json",
       "stars": 1,
       "downloads": 0,
-      "lastUpdated": "2026-12-04T17:11:41Z"
+      "lastUpdated": "2026-12-05T19:10:34Z"
     },
     {
       "manifest": {
