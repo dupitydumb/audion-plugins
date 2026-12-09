@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-09T03:22:33.554Z",
+  "updated_at": "2026-12-09T11:35:56.364Z",
   "plugins": [
     {
       "manifest": {
@@ -268,7 +268,7 @@
     {
       "manifest": {
         "name": "Metadata Fixer",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "author": "custom",
         "description": "Review-first metadata fixer. Matches library tracks against iTunes, Deezer and Melon, then fixes covers (and text fields when Audion exposes a track-update call). Nothing is applied until you tick it, and changes can be undone from History.",
         "repo": "https://github.com/dupitydumb/metadata-fixer",
@@ -308,7 +308,7 @@
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/metadata-fixer/main/plugin.json",
       "stars": 0,
       "downloads": 0,
-      "lastUpdated": "2026-12-09T03:22:01Z"
+      "lastUpdated": "2026-12-09T07:38:09Z"
     },
     {
       "manifest": {
