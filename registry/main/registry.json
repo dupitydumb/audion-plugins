@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-12T09:42:46.371Z",
+  "updated_at": "2026-12-20T21:42:23.235Z",
   "plugins": [
     {
       "manifest": {
@@ -268,7 +268,7 @@
     {
       "manifest": {
         "name": "Metadata Fixer",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "author": "custom",
         "description": "Review-first metadata fixer. Matches library tracks against iTunes, Deezer and Melon, then fixes covers (and text fields when Audion exposes a track-update call). Nothing is applied until you tick it, and changes can be undone from History.",
         "repo": "https://github.com/dupitydumb/metadata-fixer",
@@ -278,6 +278,7 @@
         "permissions": [
           "network:fetch",
           "ui:inject",
+          "ui:contextmenu",
           "library:read",
           "library:write",
           "player:read",
@@ -308,7 +309,7 @@
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/metadata-fixer/main/plugin.json",
       "stars": 0,
       "downloads": 0,
-      "lastUpdated": "2026-12-09T07:38:09Z"
+      "lastUpdated": "2026-12-20T20:41:26Z"
     },
     {
       "manifest": {
@@ -650,7 +651,7 @@
     {
       "manifest": {
         "name": "YouTube Music",
-        "version": "2.0.5",
+        "version": "2.0.7",
         "author": "Audion Community",
         "description": "YouTube Music client with personalized Home, mood feeds, studio prioritization, URL import, and Spotify-to-YouTube Music playlist converter. Uses InnerTube API (WEB_REMIX) + stream fallback chain.",
         "repo": "https://github.com/dupitydumb/youtub-music",
@@ -664,7 +665,8 @@
           "player:read",
           "library:read",
           "library:write",
-          "storage:local"
+          "storage:local",
+          "ui:contextmenu"
         ],
         "ui_slots": [
           "playerbar:menu",
@@ -695,7 +697,7 @@
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/youtub-music/main/plugin.json",
       "stars": 1,
       "downloads": 0,
-      "lastUpdated": "2026-12-11T18:24:46Z"
+      "lastUpdated": "2026-12-20T20:40:40Z"
     },
     {
       "manifest": {
