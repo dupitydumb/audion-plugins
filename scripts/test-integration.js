@@ -65,15 +65,16 @@ const manifestFor = (name, extra = {}) => ({
     ...extra,
 });
 
-// manifest.js destructures fetchText at require time, so the stub must read
-// mutable state rather than be reassigned between scenarios.
-let scenario = { repos: [], manifests: {}, downloads: {}, failOn: [] };
+// manifest.js destructures fetchText and fetchBytes at require time, so the
+// stub must read mutable state rather than be reassigned between scenarios.
+let scenario = { repos: [], manifests: {}, entries: {}, commits: {}, downloads: {}, failOn: [] };
 
 const setScenario = (next) => {
-    scenario = { repos: [], manifests: {}, downloads: {}, failOn: [], ...next };
+    scenario = { repos: [], manifests: {}, entries: {}, commits: {}, downloads: {}, failOn: [], ...next };
 };
 
 github.searchTopicRepos = async () => scenario.repos;
+github.getBranchSha = async (fullName) => scenario.commits[fullName] ?? `sha-${fullName.replace('/', '-')}`;
 github.getReleaseDownloads = async (fullName) => {
     if (scenario.failOn.includes(fullName)) throw new github.HttpError(403, `releases ${fullName}`);
     return scenario.downloads[fullName] ?? 0;
@@ -84,6 +85,15 @@ github.fetchText = async (_host, p) => {
     if (manifest === undefined) return null;
     if (typeof manifest === 'string') return manifest;
     return JSON.stringify(manifest);
+};
+github.fetchBytes = async (_host, p) => {
+    const fullName = p.split('/').slice(1, 3).join('/');
+    if (Object.prototype.hasOwnProperty.call(scenario.entries, fullName)) {
+        const entry = scenario.entries[fullName];
+        if (entry === null) return null;
+        return Buffer.isBuffer(entry) ? entry : Buffer.from(entry);
+    }
+    return Buffer.from(`// entry for ${fullName}`);
 };
 github.fetchJson = async () => ({ status: 200, data: {} });
 github.getRepo = async () => null;
@@ -131,6 +141,13 @@ const readRegistry = () => JSON.parse(fs.readFileSync(registryPath, 'utf8'));
         assert.ok(!Number.isNaN(Date.parse(readRegistry().updated_at)));
     });
 
+    test('records commit_sha and sha256 for every plugin', () => {
+        for (const plugin of readRegistry().plugins) {
+            assert.ok(typeof plugin.commit_sha === 'string' && plugin.commit_sha.length > 0);
+            assert.match(plugin.sha256, /^[0-9a-f]{64}$/);
+        }
+    });
+
     console.log('\nre-run with no changes');
 
     const before = fs.readFileSync(registryPath, 'utf8');
@@ -172,6 +189,7 @@ const readRegistry = () => JSON.parse(fs.readFileSync(registryPath, 'utf8'));
             repo('carol/gamma'),
             repo('bad/nomanifest'),
             repo('bad/broken'),
+            repo('bad/noentry'),
             repo('evil/spam'),
         ],
         manifests: {
@@ -179,7 +197,11 @@ const readRegistry = () => JSON.parse(fs.readFileSync(registryPath, 'utf8'));
             'bob/beta': manifestFor('Beta'),
             'carol/gamma': manifestFor('Gamma'),
             'bad/broken': '{not json',
+            'bad/noentry': manifestFor('NoEntry'),
             'evil/spam': manifestFor('Test Plugin. DO NOT INSTALL', { author: 'Spammer' }),
+        },
+        entries: {
+            'bad/noentry': null,
         },
     });
 
@@ -191,6 +213,10 @@ const readRegistry = () => JSON.parse(fs.readFileSync(registryPath, 'utf8'));
 
     test('skips a repo with invalid JSON', () => {
         assert.ok(!fourth.plugins.some((p) => p.repo.includes('broken')));
+    });
+
+    test('skips a repo whose entry file is missing', () => {
+        assert.ok(!fourth.plugins.some((p) => p.repo.includes('noentry')));
     });
 
     test('skips a blocked plugin', () => {
@@ -268,6 +294,30 @@ const readRegistry = () => JSON.parse(fs.readFileSync(registryPath, 'utf8'));
     test('keeps the previous download count on stats failure', () => {
         const beta = sixth.plugins.find((p) => p.repo.includes('bob/beta'));
         assert.strictEqual(typeof beta.downloads, 'number');
+    });
+
+    console.log('\naudit flags and drift reporting');
+
+    setScenario({
+        repos: [repo('alice/alpha'), repo('bob/beta'), repo('carol/gamma')],
+        manifests: {
+            'alice/alpha': manifestFor('Alpha', { version: '2.0.0', permissions: ['player:read', 'network:fetch'] }),
+            'bob/beta': manifestFor('Beta'),
+            'carol/gamma': manifestFor('Gamma'),
+        },
+        entries: {
+            'bob/beta': 'eval("x");',
+        },
+    });
+
+    const audited = await buildRegistry();
+
+    test('reports static flags and permission escalation without dropping plugins', () => {
+        assert.strictEqual(audited.plugins.length, 3);
+        const alphaRecord = audited.auditRecords.find((r) => r.name === 'Alpha');
+        const betaRecord = audited.auditRecords.find((r) => r.name === 'Beta');
+        assert.ok(alphaRecord && alphaRecord.flags.some((f) => f.includes('network:fetch')));
+        assert.ok(betaRecord && betaRecord.flags.some((f) => f.includes('eval')));
     });
 
     console.log('\nsafety guard');

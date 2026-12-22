@@ -102,6 +102,12 @@ test('warns, but accepts, an undocumented permission', () => {
     assert.ok(result.warnings.some((w) => w.includes('fs:delete')));
 });
 
+test('recognises ui:contextmenu as a documented permission', () => {
+    const result = manifestLib.validateManifest({ ...validManifest, permissions: ['ui:contextmenu'] });
+    assert.strictEqual(result.ok, true);
+    assert.strictEqual(result.warnings.length, 0);
+});
+
 test('rejects null, arrays and strings as manifests', () => {
     for (const bad of [null, [], 'nope', 42]) {
         assert.strictEqual(manifestLib.validateManifest(bad).ok, false, `should reject ${JSON.stringify(bad)}`);
@@ -191,6 +197,65 @@ test('every curated entry uses a known key', () => {
             assert.ok(allowed.has(key), `${repo} has unknown key "${key}"`);
         }
     }
+});
+
+console.log('\naudit and integrity');
+
+const audit = require('./lib/audit');
+
+test('computes deterministic SHA-256 hex digest', () => {
+    const digest = audit.sha256Hex(Buffer.from('console.log("ok");'));
+    assert.strictEqual(digest.length, 64);
+    assert.strictEqual(digest, audit.sha256Hex(Buffer.from('console.log("ok");')));
+});
+
+test('flags risky JS patterns without throwing', () => {
+    const flags = audit.scanEntry({
+        type: 'js',
+        bytes: Buffer.from('const x = eval("1"); const y = window.__TAURI__;'),
+    });
+    assert.ok(flags.some((f) => f.includes('eval')));
+    assert.ok(flags.some((f) => f.includes('Tauri')));
+});
+
+test('returns no flags for clean JS entry', () => {
+    const flags = audit.scanEntry({
+        type: 'js',
+        bytes: Buffer.from('Audion.register({ name: "Clean" });'),
+    });
+    assert.deepStrictEqual(flags, []);
+});
+
+test('validates wasm magic bytes', () => {
+    assert.deepStrictEqual(audit.scanEntry({ type: 'wasm', bytes: Buffer.from([0x00, 0x61, 0x73, 0x6d, 0x01]) }), []);
+    assert.ok(audit.scanEntry({ type: 'wasm', bytes: Buffer.from('not-wasm') }).length > 0);
+});
+
+test('detects permission escalation and verified plugin drift', () => {
+    const prev = {
+        verified: true,
+        commit_sha: '1111111aaaaaaa',
+        sha256: 'aaaa',
+        manifest: { permissions: ['player:read'] },
+    };
+    const next = {
+        verified: true,
+        commit_sha: '2222222bbbbbbb',
+        sha256: 'bbbb',
+        manifest: { permissions: ['player:read', 'network:fetch'] },
+    };
+    const flags = audit.detectDrift({ previousEntry: prev, nextEntry: next });
+    assert.ok(flags.some((f) => f.includes('network:fetch')));
+    assert.ok(flags.some((f) => f.includes('commit changed')));
+});
+
+test('formats markdown audit report', () => {
+    const md = audit.formatReport([
+        { repo: 'https://github.com/a/b', name: 'Beta', version: '1.0.0', verified: true, flags: ['uses eval()'] },
+    ]);
+    assert.ok(md.includes('Plugin Registry Security & Audit Report'));
+    assert.ok(md.includes('[Beta](https://github.com/a/b)'));
+    assert.ok(md.includes('uses eval()'));
 });
 
 console.log('\nsafety guards');

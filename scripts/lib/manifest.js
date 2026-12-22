@@ -9,7 +9,7 @@
  * not documented yet — is a warning, never an error.
  */
 
-const { fetchText } = require('./github');
+const { fetchText, fetchBytes } = require('./github');
 
 const REQUIRED_FIELDS = ['name', 'version', 'author', 'type', 'entry', 'permissions'];
 const VALID_TYPES = ['js', 'wasm'];
@@ -38,6 +38,7 @@ const KNOWN_PERMISSIONS = new Set([
     'library:downloadTrack',
     'storage:local',
     'ui:inject',
+    'ui:contextmenu',
     'network:fetch',
     'system:notify',
     'settings:write',
@@ -52,8 +53,9 @@ const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
  * no manifest, and throws on transport failures so the build can abort rather
  * than publish a registry with plugins quietly missing.
  */
-async function fetchManifest(repo) {
-    const path = `/${repo.full_name}/${repo.default_branch}/plugin.json`;
+async function fetchManifest(repo, ref) {
+    const branchOrSha = ref || repo.default_branch;
+    const path = `/${repo.full_name}/${branchOrSha}/plugin.json`;
     const body = await fetchText('raw.githubusercontent.com', path);
 
     if (body === null) return { manifest: null, reason: 'no plugin.json' };
@@ -63,6 +65,13 @@ async function fetchManifest(repo) {
     } catch {
         return { manifest: null, reason: 'plugin.json is not valid JSON' };
     }
+}
+
+async function fetchEntry(repo, ref, entryPath) {
+    const branchOrSha = ref || repo.default_branch;
+    const encodedEntry = entryPath.split('/').map(encodeURIComponent).join('/');
+    const path = `/${repo.full_name}/${branchOrSha}/${encodedEntry}`;
+    return fetchBytes('raw.githubusercontent.com', path);
 }
 
 function isSafeRelativePath(value) {
@@ -145,5 +154,6 @@ module.exports = {
     DEFAULT_CATEGORY,
     KNOWN_PERMISSIONS,
     fetchManifest,
+    fetchEntry,
     validateManifest,
 };

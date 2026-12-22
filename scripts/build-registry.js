@@ -24,6 +24,7 @@ const github = require('./lib/github');
 const manifestLib = require('./lib/manifest');
 const overlays = require('./lib/overlays');
 const guards = require('./lib/guards');
+const audit = require('./lib/audit');
 
 const TOPIC = 'audion-plugins';
 const OUTPUT_DIR = process.env.AUDION_REGISTRY_OUTPUT
@@ -149,13 +150,24 @@ async function buildRegistry() {
     log(`Found ${repos.length} repos\n`);
 
     const plugins = [];
+    const auditRecords = [];
 
     for (const repo of repos) {
         log(`Checking: ${repo.full_name}`);
 
+        // Resolve the branch head once so plugin.json and the entry file are
+        // fetched and hashed from the exact same commit snapshot.
+        const commitSha = await github
+            .getBranchSha(repo.full_name, repo.default_branch, { token })
+            .catch((err) => {
+                warn(`  ! commit SHA unavailable: ${err.message}`);
+                return null;
+            });
+        const ref = commitSha || repo.default_branch;
+
         // A transport failure here must abort the run. Swallowing it is how a
         // rate-limit storm used to publish a registry with plugins missing.
-        const { manifest, reason } = await manifestLib.fetchManifest(repo);
+        const { manifest, reason } = await manifestLib.fetchManifest(repo, ref);
 
         if (!manifest) {
             log(`  – skipped: ${reason}`);
@@ -184,6 +196,21 @@ async function buildRegistry() {
             continue;
         }
 
+        const entryBytes = await manifestLib.fetchEntry(repo, ref, manifest.entry);
+
+        if (entryBytes === null) {
+            log(`  ✖ skipped: entry file not found (${manifest.entry})`);
+            continue;
+        }
+
+        if (entryBytes.length > audit.MAX_ENTRY_BYTES) {
+            log(`  ✖ skipped: entry file exceeds ${audit.MAX_ENTRY_BYTES} bytes (${entryBytes.length})`);
+            continue;
+        }
+
+        const sha256 = audit.sha256Hex(entryBytes);
+        const entryFlags = audit.scanEntry({ type: manifest.type, bytes: entryBytes });
+
         log(`  ✓ ${manifest.name}@${manifest.version}`);
 
         // Stats are advisory. A failure here degrades the numbers, not the
@@ -202,6 +229,8 @@ async function buildRegistry() {
             verified: false,
             repo: repo.html_url,
             manifest_url: `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/plugin.json`,
+            commit_sha: commitSha,
+            sha256,
             stars: repo.stargazers_count || 0,
             downloads,
             lastUpdated: repo.pushed_at || repo.updated_at || null,
@@ -212,6 +241,22 @@ async function buildRegistry() {
         if (merged === null) {
             log(`  – hidden by curated.json`);
             continue;
+        }
+
+        const driftFlags = audit.detectDrift({ previousEntry, nextEntry: merged });
+        const flags = [...entryFlags, ...driftFlags];
+
+        if (flags.length > 0) {
+            for (const flag of flags) {
+                warn(`  ! audit: ${flag}`);
+            }
+            auditRecords.push({
+                repo: repo.html_url,
+                name: merged.manifest.name,
+                version: merged.manifest.version,
+                verified: merged.verified === true,
+                flags,
+            });
         }
 
         plugins.push(merged);
@@ -233,13 +278,21 @@ async function buildRegistry() {
 
     const written = writeJsonIfChanged(REGISTRY_PATH, next);
 
+    if (process.env.GITHUB_STEP_SUMMARY && !MODE.dryRun) {
+        fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${audit.formatReport(auditRecords)}\n`);
+    }
+
     log(
         written
             ? `\n✓ ${sorted.length} plugins — registry.json updated`
             : `\n✓ ${sorted.length} plugins — no changes`
     );
 
-    return { plugins: sorted, written };
+    if (auditRecords.length > 0) {
+        log(`! ${auditRecords.length} plugin(s) raised audit flags`);
+    }
+
+    return { plugins: sorted, written, auditRecords };
 }
 
 function validate() {

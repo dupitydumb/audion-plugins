@@ -43,13 +43,15 @@ function rawRequest({ hostname, path, headers }) {
             (res) => {
                 const chunks = [];
                 res.on('data', (chunk) => chunks.push(chunk));
-                res.on('end', () =>
+                res.on('end', () => {
+                    const buffer = Buffer.concat(chunks);
                     resolve({
                         status: res.statusCode,
                         headers: res.headers,
-                        body: Buffer.concat(chunks).toString('utf8'),
-                    })
-                );
+                        buffer,
+                        body: buffer.toString('utf8'),
+                    });
+                });
             }
         );
 
@@ -139,6 +141,21 @@ async function fetchText(hostname, path) {
     return res.status === 200 ? res.body : null;
 }
 
+async function fetchBytes(hostname, path) {
+    const res = await get(hostname, path, { headers: { Accept: 'application/octet-stream' } });
+    if (res.status !== 200) return null;
+    return res.buffer ?? Buffer.from(res.body, 'utf8');
+}
+
+async function getBranchSha(fullName, branch, { token } = {}) {
+    const { status, data } = await fetchJson(
+        GITHUB_API,
+        `/repos/${fullName}/commits/${encodeURIComponent(branch)}`,
+        { token }
+    );
+    return status === 200 && typeof data?.sha === 'string' ? data.sha : null;
+}
+
 /**
  * Every repo carrying the topic, following pagination. Previously this read a
  * single page of 100 and silently truncated the marketplace past that size.
@@ -206,6 +223,8 @@ module.exports = {
     HttpError,
     fetchJson,
     fetchText,
+    fetchBytes,
+    getBranchSha,
     searchTopicRepos,
     getRepo,
     getReleaseDownloads,
