@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-22T06:37:02.742Z",
+  "updated_at": "2026-12-22T06:38:55.659Z",
   "plugins": [
     {
       "manifest": {
@@ -313,6 +313,50 @@
       "stars": 0,
       "downloads": 0,
       "lastUpdated": "2026-12-22T06:35:41Z"
+    },
+    {
+      "manifest": {
+        "name": "Fullscreen Studio",
+        "version": "1.1.0",
+        "author": "Audion Community",
+        "description": "Customize and refine Audion's fullscreen player with Apple Music inspired presets, layout modes, translucent controls, lyrics typography, and a live in-fullscreen editor.",
+        "repo": "https://github.com/donotaddzv/fullscreen-studio",
+        "manifest_url": "https://raw.githubusercontent.com/donotaddzv/fullscreen-studio/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "player:read",
+          "storage:local",
+          "ui:inject"
+        ],
+        "ui_slots": [
+          "playerbar:menu"
+        ],
+        "icon": "settings.png",
+        "homepage": "https://github.com/donotaddzv/fullscreen-studio",
+        "category": "appearance",
+        "tags": [
+          "fullscreen",
+          "apple-music",
+          "customization",
+          "lyrics",
+          "layout",
+          "ui"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/donotaddzv/fullscreen-studio",
+      "repo_id": 1506686328,
+      "owner_id": 195631081,
+      "manifest_url": "https://raw.githubusercontent.com/donotaddzv/fullscreen-studio/main/plugin.json",
+      "commit_sha": "487284f9ab40d00d797afda11d287baaf0e646c7",
+      "sha256": "e16efea0980edf014895e2e8303fae74407205b83ddcc5b776d6f43527e56588",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-12-22T06:34:52Z"
     },
     {
       "manifest": {
