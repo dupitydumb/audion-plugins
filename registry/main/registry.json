@@ -1,117 +1,7 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-20T21:42:23.235Z",
+  "updated_at": "2026-12-22T04:48:54.358Z",
   "plugins": [
-    {
-      "manifest": {
-        "name": "Discord Rich Presence",
-        "version": "3.0.0",
-        "author": "Manga-Knights & Reclusive",
-        "description": "Show what you're listening to on Discord",
-        "repo": "https://github.com/dupitydumb/audion-discord-rich-presence",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/audion-discord-rich-presence/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "player:read",
-          "ui:inject",
-          "storage:local",
-          "network:fetch"
-        ],
-        "ui_slots": null,
-        "icon": "rpc.png",
-        "homepage": "https://github.com/dupitydumb/audion-discord-rich-presence",
-        "category": "appearance",
-        "tags": [
-          "discord",
-          "rich-presence"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/audion-discord-rich-presence",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/audion-discord-rich-presence/main/plugin.json",
-      "stars": 2,
-      "downloads": 0,
-      "lastUpdated": "2026-07-03T13:31:14Z"
-    },
-    {
-      "manifest": {
-        "name": "Custom Cloud Source",
-        "version": "1.0.1",
-        "author": "M",
-        "description": "Connect any cloud storage, personal server, or media library as a music source. Supports URL patterns, HTTP headers, and custom auth — no coding required.",
-        "repo": "https://github.com/dupitydumb/could-stream",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/could-stream/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "network:fetch",
-          "ui:inject",
-          "player:control",
-          "library:write",
-          "library:read",
-          "storage:local"
-        ],
-        "ui_slots": null,
-        "icon": null,
-        "homepage": "https://github.com/dupitydumb/could-stream",
-        "category": "library",
-        "tags": [
-          "cloud",
-          "custom",
-          "server",
-          "streaming",
-          "s3",
-          "webdav",
-          "http"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/could-stream",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/could-stream/main/plugin.json",
-      "stars": 0,
-      "downloads": 0,
-      "lastUpdated": "2026-02-22T09:25:03Z"
-    },
-    {
-      "manifest": {
-        "name": "Cover Fetch",
-        "version": "1.0.0",
-        "author": "Audion Community",
-        "description": "Automatically fetch missing album covers from musichoarders.xyz",
-        "repo": "https://github.com/dupitydumb/cover-fetch",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/cover-fetch/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "library:read",
-          "library:write",
-          "network:fetch",
-          "ui:inject",
-          "storage:local"
-        ],
-        "ui_slots": null,
-        "icon": null,
-        "homepage": "https://github.com/dupitydumb/cover-fetch",
-        "category": "library",
-        "tags": [],
-        "min_version": null,
-        "license": null
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/cover-fetch",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/cover-fetch/main/plugin.json",
-      "stars": 0,
-      "downloads": 0,
-      "lastUpdated": "2026-03-08T17:41:08Z"
-    },
     {
       "manifest": {
         "name": "iTunes Metadata",
@@ -142,128 +32,25 @@
       "curated": true,
       "verified": true,
       "repo": "https://github.com/dupitydumb/itunes-meta",
+      "repo_id": 1464239940,
+      "owner_id": 37872714,
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/itunes-meta/main/plugin.json",
+      "commit_sha": "9ae4632c9f23ad8100b14f8c39a342490a47edce",
+      "sha256": "b05eed87c6207aceb37f308e98ca5a263ecf0f1d3e42ccf1954926961b845e61",
       "stars": 0,
       "downloads": 0,
-      "lastUpdated": "2026-11-24T13:27:55Z"
-    },
-    {
-      "manifest": {
-        "name": "Last.fm Scrobbler",
-        "version": "2.0.1",
-        "author": "You",
-        "description": "Scrobbles your listening history to Last.fm. Supports real-time now-playing, offline queue, and one-click import of your existing Audion play history.",
-        "repo": "https://github.com/dupitydumb/last.fm-scrobbler",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/last.fm-scrobbler/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "network:fetch",
-          "ui:inject",
-          "player:read",
-          "storage:local",
-          "library:read"
-        ],
-        "ui_slots": null,
-        "icon": null,
-        "homepage": "https://github.com/dupitydumb/last.fm-scrobbler",
-        "category": "utility",
-        "tags": [
-          "lastfm",
-          "scrobble",
-          "history",
-          "stats",
-          "social"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/last.fm-scrobbler",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/last.fm-scrobbler/main/plugin.json",
-      "stars": 1,
-      "downloads": 0,
-      "lastUpdated": "2026-04-27T10:30:12Z"
-    },
-    {
-      "manifest": {
-        "name": "Lyrics Romanization",
-        "version": "0.1.0",
-        "author": "Audion Community",
-        "description": "Displays romanized lyrics in a synced plugin panel",
-        "repo": "https://github.com/dupitydumb/lyrics-romanization",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/lyrics-romanization/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "player:read",
-          "ui:inject",
-          "storage:local",
-          "network:fetch"
-        ],
-        "ui_slots": null,
-        "icon": null,
-        "homepage": "https://github.com/dupitydumb/lyrics-romanization",
-        "category": "appearance",
-        "tags": [
-          "lyrics",
-          "romanization",
-          "japanese"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/lyrics-romanization",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/lyrics-romanization/main/plugin.json",
-      "stars": 0,
-      "downloads": 0,
-      "lastUpdated": "2026-04-20T06:51:24Z"
-    },
-    {
-      "manifest": {
-        "name": "Melon Music",
-        "version": "1.0.0",
-        "author": "custom",
-        "description": "Melon (멜론) metadata provider for Audion: search, charts, HOT 100, genre lists, DJ playlists, album and artist pages, link import, and Melon artwork for your library. Ported from the Mornye Melon Music extension (v2.0.7).",
-        "repo": "https://github.com/dupitydumb/melon-music",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/melon-music/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "network:fetch",
-          "ui:inject",
-          "player:control",
-          "player:read",
-          "library:read",
-          "library:write"
-        ],
-        "ui_slots": [
-          "playerbar:menu"
-        ],
-        "icon": "icon.png",
-        "homepage": "https://github.com/dupitydumb/melon-music",
-        "category": "metadata",
-        "tags": [
-          "melon",
-          "k-pop",
-          "korean",
-          "charts",
-          "metadata",
-          "artwork"
-        ],
-        "min_version": null,
-        "license": null
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/melon-music",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/melon-music/main/plugin.json",
-      "stars": 0,
-      "downloads": 0,
-      "lastUpdated": "2026-12-08T09:14:34Z"
+      "lastUpdated": "2026-11-24T13:27:55Z",
+      "featured": true,
+      "package": {
+        "version": "1.0.1",
+        "tag": "ext-itunes-metadata",
+        "name": "itunes-metadata-1.0.1.ext",
+        "url": "https://github.com/dupitydumb/audion-plugins/releases/download/ext-itunes-metadata/itunes-metadata-1.0.1.ext",
+        "size": 14720,
+        "sha256": "68e4f626cdb9e450e8b61454197f0fb9c234c554f2af70d5713a64c91f2e8d00",
+        "format": "zip",
+        "mirrored": true
+      }
     },
     {
       "manifest": {
@@ -303,241 +90,28 @@
         "min_version": null,
         "license": null
       },
-      "curated": false,
-      "verified": false,
+      "curated": true,
+      "verified": true,
       "repo": "https://github.com/dupitydumb/metadata-fixer",
+      "repo_id": 1488220712,
+      "owner_id": 37872714,
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/metadata-fixer/main/plugin.json",
+      "commit_sha": "357f2c73c26e697d1bf2d750557a9a25fe898ea8",
+      "sha256": "d6a97d9b52c88fa39de133952bbaa952927c3bcf78dc06f02f185307e75ea833",
       "stars": 0,
       "downloads": 0,
-      "lastUpdated": "2026-12-20T20:41:26Z"
-    },
-    {
-      "manifest": {
-        "name": "Now Playing Notifier",
-        "version": "1.0.1",
-        "author": "Audion Team",
-        "description": "Shows system notifications when track changes",
-        "repo": "https://github.com/dupitydumb/Now-Playing-Notifier",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Now-Playing-Notifier/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "player:read",
-          "system:notify",
-          "ui:inject"
-        ],
-        "ui_slots": null,
-        "icon": null,
-        "homepage": "https://github.com/dupitydumb/Now-Playing-Notifier",
-        "category": "utility",
-        "tags": [
-          "notification",
-          "now-playing"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/Now-Playing-Notifier",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Now-Playing-Notifier/main/plugin.json",
-      "stars": 1,
-      "downloads": 0,
-      "lastUpdated": "2026-02-13T16:41:31Z"
-    },
-    {
-      "manifest": {
-        "name": "Play Counter",
-        "version": "1.0.1",
-        "author": "Audion Team",
-        "description": "Tracks how many times each song has been played",
-        "repo": "https://github.com/dupitydumb/play-counter",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/play-counter/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "player:read",
-          "storage:local",
-          "ui:inject"
-        ],
-        "ui_slots": null,
-        "icon": null,
-        "homepage": "https://github.com/dupitydumb/play-counter",
-        "category": "library",
-        "tags": [
-          "stats",
-          "play-count",
-          "analytics"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/play-counter",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/play-counter/main/plugin.json",
-      "stars": 1,
-      "downloads": 0,
-      "lastUpdated": "2026-02-13T16:42:03Z"
-    },
-    {
-      "manifest": {
-        "name": "Plex Search",
-        "version": "1.0.1",
-        "author": "You",
-        "description": "Browse and stream music from your Plex Media Server",
-        "repo": "https://github.com/dupitydumb/Plex-Search",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Plex-Search/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "network:fetch",
-          "ui:inject",
-          "player:control",
-          "library:write",
-          "library:read",
-          "storage:local"
-        ],
-        "ui_slots": null,
-        "icon": "lg-65e4e7b1e7202-Plex.png",
-        "homepage": "https://github.com/dupitydumb/Plex-Search",
-        "category": "library",
-        "tags": [
-          "plex",
-          "streaming",
-          "cloud",
-          "music"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/Plex-Search",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Plex-Search/main/plugin.json",
-      "stars": 0,
-      "downloads": 0,
-      "lastUpdated": "2026-12-04T17:22:38Z"
-    },
-    {
-      "manifest": {
-        "name": "Qubuz Search",
-        "version": "2.1.6",
-        "author": "Audion Team & Smile Of Heaven",
-        "description": "Search and browse tracks from the Qubuz catalog",
-        "repo": "https://github.com/dupitydumb/qobuz-player",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/qobuz-player/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "network:fetch",
-          "ui:inject",
-          "player:control",
-          "library:write",
-          "library:read",
-          "settings:write",
-          "library:downloadTrack"
-        ],
-        "ui_slots": [],
-        "icon": "icon.png",
-        "homepage": "https://github.com/dupitydumb/qobuz-player",
-        "category": "library",
-        "tags": [
-          "search",
-          "qubuz",
-          "streaming",
-          "music"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/qobuz-player",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/qobuz-player/main/plugin.json",
-      "stars": 1,
-      "downloads": 0,
-      "lastUpdated": "2026-06-19T06:15:40Z"
-    },
-    {
-      "manifest": {
-        "name": "Radio Stream",
-        "version": "1.5.1",
-        "author": "You",
-        "description": "Stream hundreds of live radio stations from around the world, grouped by region and country. Includes genre filtering, favorites, and custom station support.",
-        "repo": "https://github.com/dupitydumb/Radio-Stream",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Radio-Stream/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "network:fetch",
-          "ui:inject",
-          "player:control",
-          "player:read",
-          "storage:local"
-        ],
-        "ui_slots": [
-          "playerbar:menu"
-        ],
-        "icon": "radio.png",
-        "homepage": "https://github.com/dupitydumb/Radio-Stream",
-        "category": "utility",
-        "tags": [
-          "radio",
-          "live",
-          "streaming",
-          "online",
-          "stations",
-          "world"
-        ],
-        "min_version": "1.5.0",
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/Radio-Stream",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Radio-Stream/main/plugin.json",
-      "stars": 0,
-      "downloads": 0,
-      "lastUpdated": "2026-12-04T17:24:21Z"
-    },
-    {
-      "manifest": {
-        "name": "Saavan Manager",
-        "version": "0.1.0",
-        "author": "Antigravity",
-        "description": "Scan library for non-Saavan songs and find Saavan versions.",
-        "repo": "https://github.com/dupitydumb/saavan-manager",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/saavan-manager/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "library:read",
-          "library:write",
-          "network:fetch",
-          "ui:inject",
-          "storage:local"
-        ],
-        "ui_slots": null,
-        "icon": null,
-        "homepage": "https://github.com/dupitydumb/saavan-manager",
-        "category": "utility",
-        "tags": [
-          "saavan",
-          "library",
-          "manager",
-          "converter"
-        ],
-        "min_version": null,
-        "license": null
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/saavan-manager",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/saavan-manager/main/plugin.json",
-      "stars": 0,
-      "downloads": 0,
-      "lastUpdated": "2026-05-05T14:39:05Z"
+      "lastUpdated": "2026-12-20T20:41:26Z",
+      "featured": true,
+      "package": {
+        "version": "0.4.0",
+        "tag": "ext-metadata-fixer",
+        "name": "metadata-fixer-0.4.0.ext",
+        "url": "https://github.com/dupitydumb/audion-plugins/releases/download/ext-metadata-fixer/metadata-fixer-0.4.0.ext",
+        "size": 110263,
+        "sha256": "18b4aa573fc93c50fb1800ba72b20d0bd8dc73853f3f628c198995ca14a98cbf",
+        "format": "zip",
+        "mirrored": true
+      }
     },
     {
       "manifest": {
@@ -567,86 +141,28 @@
         "min_version": null,
         "license": "MIT"
       },
-      "curated": false,
-      "verified": false,
+      "curated": true,
+      "verified": true,
       "repo": "https://github.com/dupitydumb/soundcloud-stream",
+      "repo_id": 1485026190,
+      "owner_id": 37872714,
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/soundcloud-stream/main/plugin.json",
+      "commit_sha": "f9608191c86dcd9d0620bbc6bee6f15c6da2dc3a",
+      "sha256": "26bfc7c416639cffd5dd741120cc4c2a9e619c72753fc9c7a05de2a7da61a7ba",
       "stars": 0,
       "downloads": 0,
-      "lastUpdated": "2026-12-05T19:51:57Z"
-    },
-    {
-      "manifest": {
-        "name": "Spotify Converter",
-        "version": "2.0.6",
-        "author": "Audion Team",
-        "description": "Convert Spotify playlists to Audion playlists using Plugins",
-        "repo": "https://github.com/dupitydumb/spotify-to-audion",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/spotify-to-audion/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "network:fetch",
-          "ui:inject",
-          "library:write",
-          "library:read",
-          "storage:local"
-        ],
-        "ui_slots": null,
-        "icon": "icon.png",
-        "homepage": "https://github.com/dupitydumb/spotify-to-audion",
-        "category": "utility",
-        "tags": [
-          "converter",
-          "spotify",
-          "playlist"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/spotify-to-audion",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/spotify-to-audion/main/plugin.json",
-      "stars": 1,
-      "downloads": 0,
-      "lastUpdated": "2026-05-09T17:16:47Z"
-    },
-    {
-      "manifest": {
-        "name": "Theme Customizer",
-        "version": "1.0.3",
-        "author": "Audion Team",
-        "description": "Transform Audion's look with stunning visual themes - from cyberpunk neon to cozy warmth",
-        "repo": "https://github.com/dupitydumb/theme-customizer",
-        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/theme-customizer/main/plugin.json",
-        "type": "js",
-        "entry": "index.js",
-        "permissions": [
-          "ui:inject",
-          "storage:local"
-        ],
-        "ui_slots": null,
-        "icon": null,
-        "homepage": "https://github.com/dupitydumb/theme-customizer",
-        "category": "appearance",
-        "tags": [
-          "theme",
-          "customization",
-          "appearance",
-          "colors",
-          "ui"
-        ],
-        "min_version": null,
-        "license": "MIT"
-      },
-      "curated": false,
-      "verified": false,
-      "repo": "https://github.com/dupitydumb/theme-customizer",
-      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/theme-customizer/main/plugin.json",
-      "stars": 1,
-      "downloads": 0,
-      "lastUpdated": "2026-02-13T16:41:06Z"
+      "lastUpdated": "2026-12-05T19:51:57Z",
+      "featured": true,
+      "package": {
+        "version": "1.0.1",
+        "tag": "ext-soundcloud",
+        "name": "soundcloud-1.0.1.ext",
+        "url": "https://github.com/dupitydumb/audion-plugins/releases/download/ext-soundcloud/soundcloud-1.0.1.ext",
+        "size": 41132,
+        "sha256": "6f13bd58c5822e4f16ac7411fb286c47b921d923a84b57cc6a28f80a737ff3a8",
+        "format": "zip",
+        "mirrored": true
+      }
     },
     {
       "manifest": {
@@ -694,10 +210,529 @@
       "curated": true,
       "verified": true,
       "repo": "https://github.com/dupitydumb/youtub-music",
+      "repo_id": 1449697640,
+      "owner_id": 37872714,
       "manifest_url": "https://raw.githubusercontent.com/dupitydumb/youtub-music/main/plugin.json",
+      "commit_sha": "9abe51349b1b0195b3985964507c80ca499e1306",
+      "sha256": "0ae2d1e7f262065109edd0ab25873ea99366c3c0017f676263304b0ddce133e8",
       "stars": 1,
       "downloads": 0,
-      "lastUpdated": "2026-12-20T20:40:40Z"
+      "lastUpdated": "2026-12-20T20:40:40Z",
+      "featured": true,
+      "package": {
+        "version": "2.0.7",
+        "tag": "ext-youtube-music",
+        "name": "youtube-music-2.0.7.ext",
+        "url": "https://github.com/dupitydumb/audion-plugins/releases/download/ext-youtube-music/youtube-music-2.0.7.ext",
+        "size": 1127602,
+        "sha256": "f643ad5bd34408defdce83552877fd77e015e38247b9c1104ece5b2e961bae09",
+        "format": "zip",
+        "mirrored": true
+      }
+    },
+    {
+      "manifest": {
+        "name": "Discord Rich Presence",
+        "version": "3.0.0",
+        "author": "Manga-Knights & Reclusive",
+        "description": "Show what you're listening to on Discord",
+        "repo": "https://github.com/dupitydumb/audion-discord-rich-presence",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/audion-discord-rich-presence/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "player:read",
+          "ui:inject",
+          "storage:local",
+          "network:fetch"
+        ],
+        "ui_slots": null,
+        "icon": "rpc.png",
+        "homepage": "https://github.com/dupitydumb/audion-discord-rich-presence",
+        "category": "appearance",
+        "tags": [
+          "discord",
+          "rich-presence"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/audion-discord-rich-presence",
+      "repo_id": 1146115858,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/audion-discord-rich-presence/main/plugin.json",
+      "commit_sha": "d80851fb15efd412e2a2591c8a0818197d1bdd5c",
+      "sha256": "49b02440f71e676efcf6f3191d43b0478e26ec3c8eec6ba81504237ca48fdbb1",
+      "stars": 2,
+      "downloads": 0,
+      "lastUpdated": "2026-07-03T13:31:14Z"
+    },
+    {
+      "manifest": {
+        "name": "Custom Cloud Source",
+        "version": "1.0.1",
+        "author": "M",
+        "description": "Connect any cloud storage, personal server, or media library as a music source. Supports URL patterns, HTTP headers, and custom auth — no coding required.",
+        "repo": "https://github.com/dupitydumb/could-stream",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/could-stream/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "network:fetch",
+          "ui:inject",
+          "player:control",
+          "library:write",
+          "library:read",
+          "storage:local"
+        ],
+        "ui_slots": null,
+        "icon": null,
+        "homepage": "https://github.com/dupitydumb/could-stream",
+        "category": "library",
+        "tags": [
+          "cloud",
+          "custom",
+          "server",
+          "streaming",
+          "s3",
+          "webdav",
+          "http"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/could-stream",
+      "repo_id": 1160554912,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/could-stream/main/plugin.json",
+      "commit_sha": "dc3499e082b989392ed682a7c5c92594f9cb5966",
+      "sha256": "a0bacfe6e4992bb7a0fc920e5c6451cfbd8d17d0bb40b3d80949082dee2de147",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-02-22T09:25:03Z"
+    },
+    {
+      "manifest": {
+        "name": "Cover Fetch",
+        "version": "1.0.0",
+        "author": "Audion Community",
+        "description": "Automatically fetch missing album covers from musichoarders.xyz",
+        "repo": "https://github.com/dupitydumb/cover-fetch",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/cover-fetch/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "library:read",
+          "library:write",
+          "network:fetch",
+          "ui:inject",
+          "storage:local"
+        ],
+        "ui_slots": null,
+        "icon": null,
+        "homepage": "https://github.com/dupitydumb/cover-fetch",
+        "category": "library",
+        "tags": [],
+        "min_version": null,
+        "license": null
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/cover-fetch",
+      "repo_id": 1176155278,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/cover-fetch/main/plugin.json",
+      "commit_sha": "c452b73065a23b0681a76d1fcceef99aa04559fe",
+      "sha256": "8da7377fbb182c739bf8e688950f95523ce45c2956fb3044278319fa445fe512",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-03-08T17:41:08Z"
+    },
+    {
+      "manifest": {
+        "name": "Lyrics Romanization",
+        "version": "0.1.0",
+        "author": "Audion Community",
+        "description": "Displays romanized lyrics in a synced plugin panel",
+        "repo": "https://github.com/dupitydumb/lyrics-romanization",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/lyrics-romanization/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "player:read",
+          "ui:inject",
+          "storage:local",
+          "network:fetch"
+        ],
+        "ui_slots": null,
+        "icon": null,
+        "homepage": "https://github.com/dupitydumb/lyrics-romanization",
+        "category": "appearance",
+        "tags": [
+          "lyrics",
+          "romanization",
+          "japanese"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/lyrics-romanization",
+      "repo_id": 1215680488,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/lyrics-romanization/main/plugin.json",
+      "commit_sha": "7ea33e2874ccf36e44799f2c3eabd5b8bcc06895",
+      "sha256": "af5527c9736084e7b04e0762ec2a4ccdbab1c6bab337ad30466c8b693d3eefaf",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-04-20T06:51:24Z"
+    },
+    {
+      "manifest": {
+        "name": "Melon Music",
+        "version": "1.0.0",
+        "author": "custom",
+        "description": "Melon (멜론) metadata provider for Audion: search, charts, HOT 100, genre lists, DJ playlists, album and artist pages, link import, and Melon artwork for your library. Ported from the Mornye Melon Music extension (v2.0.7).",
+        "repo": "https://github.com/dupitydumb/melon-music",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/melon-music/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "network:fetch",
+          "ui:inject",
+          "player:control",
+          "player:read",
+          "library:read",
+          "library:write"
+        ],
+        "ui_slots": [
+          "playerbar:menu"
+        ],
+        "icon": "icon.png",
+        "homepage": "https://github.com/dupitydumb/melon-music",
+        "category": "metadata",
+        "tags": [
+          "melon",
+          "k-pop",
+          "korean",
+          "charts",
+          "metadata",
+          "artwork"
+        ],
+        "min_version": null,
+        "license": null
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/melon-music",
+      "repo_id": 1488215720,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/melon-music/main/plugin.json",
+      "commit_sha": "3961871e2aa382c056ba556232aed41ca36c1ff0",
+      "sha256": "bf35a34b1279c3f60a6a6f9d92dd0fa5d815e1490290c8e8001ca5911e1529c6",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-12-08T09:14:34Z"
+    },
+    {
+      "manifest": {
+        "name": "Play Counter",
+        "version": "1.0.1",
+        "author": "Audion Team",
+        "description": "Tracks how many times each song has been played",
+        "repo": "https://github.com/dupitydumb/play-counter",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/play-counter/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "player:read",
+          "storage:local",
+          "ui:inject"
+        ],
+        "ui_slots": null,
+        "icon": null,
+        "homepage": "https://github.com/dupitydumb/play-counter",
+        "category": "library",
+        "tags": [
+          "stats",
+          "play-count",
+          "analytics"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/play-counter",
+      "repo_id": 1130118845,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/play-counter/main/plugin.json",
+      "commit_sha": "2b2539b0e40da034f265ed047fe22606fdb67bc5",
+      "sha256": "70fe553429ac57ac3f4f0b7ec9bd668029a8c549a6e9bc80e543327d822d9aa1",
+      "stars": 1,
+      "downloads": 0,
+      "lastUpdated": "2026-02-13T16:42:03Z"
+    },
+    {
+      "manifest": {
+        "name": "Plex Search",
+        "version": "1.0.1",
+        "author": "You",
+        "description": "Browse and stream music from your Plex Media Server",
+        "repo": "https://github.com/dupitydumb/Plex-Search",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Plex-Search/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "network:fetch",
+          "ui:inject",
+          "player:control",
+          "library:write",
+          "library:read",
+          "storage:local"
+        ],
+        "ui_slots": null,
+        "icon": "lg-65e4e7b1e7202-Plex.png",
+        "homepage": "https://github.com/dupitydumb/Plex-Search",
+        "category": "library",
+        "tags": [
+          "plex",
+          "streaming",
+          "cloud",
+          "music"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/Plex-Search",
+      "repo_id": 1160550014,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Plex-Search/main/plugin.json",
+      "commit_sha": "80c97d606a6b866af17c49a519dc8276bc7420dc",
+      "sha256": "42c255082dce25c0848ff10660640727809e3e4e76814867f21755ead099b5d4",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-12-04T17:22:38Z"
+    },
+    {
+      "manifest": {
+        "name": "Qubuz Search",
+        "version": "2.1.6",
+        "author": "Audion Team & Smile Of Heaven",
+        "description": "Search and browse tracks from the Qubuz catalog",
+        "repo": "https://github.com/dupitydumb/qobuz-player",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/qobuz-player/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "network:fetch",
+          "ui:inject",
+          "player:control",
+          "library:write",
+          "library:read",
+          "settings:write",
+          "library:downloadTrack"
+        ],
+        "ui_slots": [],
+        "icon": "icon.png",
+        "homepage": "https://github.com/dupitydumb/qobuz-player",
+        "category": "library",
+        "tags": [
+          "search",
+          "qubuz",
+          "streaming",
+          "music"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/qobuz-player",
+      "repo_id": 1152285154,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/qobuz-player/main/plugin.json",
+      "commit_sha": "09a8981722497951ad3645ad2ddb969c11b6b1ea",
+      "sha256": "d8db9a00834351614c08515bade75e4ae18cb3bfbf8cac28998d48fc5eb8d6a0",
+      "stars": 1,
+      "downloads": 0,
+      "lastUpdated": "2026-06-19T06:15:40Z"
+    },
+    {
+      "manifest": {
+        "name": "Radio Stream",
+        "version": "1.5.1",
+        "author": "You",
+        "description": "Stream hundreds of live radio stations from around the world, grouped by region and country. Includes genre filtering, favorites, and custom station support.",
+        "repo": "https://github.com/dupitydumb/Radio-Stream",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Radio-Stream/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "network:fetch",
+          "ui:inject",
+          "player:control",
+          "player:read",
+          "storage:local"
+        ],
+        "ui_slots": [
+          "playerbar:menu"
+        ],
+        "icon": "radio.png",
+        "homepage": "https://github.com/dupitydumb/Radio-Stream",
+        "category": "utility",
+        "tags": [
+          "radio",
+          "live",
+          "streaming",
+          "online",
+          "stations",
+          "world"
+        ],
+        "min_version": "1.5.0",
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/Radio-Stream",
+      "repo_id": 1160573118,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/Radio-Stream/main/plugin.json",
+      "commit_sha": "4c97559978c8940cdf10d49d87864c6a5099cf52",
+      "sha256": "7c50f7c9220d6fffa15e4be5f3bd49be143c040b6c41f6f77b1a355b04a9b929",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-12-04T17:24:21Z"
+    },
+    {
+      "manifest": {
+        "name": "Saavan Manager",
+        "version": "0.1.0",
+        "author": "Antigravity",
+        "description": "Scan library for non-Saavan songs and find Saavan versions.",
+        "repo": "https://github.com/dupitydumb/saavan-manager",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/saavan-manager/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "library:read",
+          "library:write",
+          "network:fetch",
+          "ui:inject",
+          "storage:local"
+        ],
+        "ui_slots": null,
+        "icon": null,
+        "homepage": "https://github.com/dupitydumb/saavan-manager",
+        "category": "utility",
+        "tags": [
+          "saavan",
+          "library",
+          "manager",
+          "converter"
+        ],
+        "min_version": null,
+        "license": null
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/saavan-manager",
+      "repo_id": 1229954472,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/saavan-manager/main/plugin.json",
+      "commit_sha": "77881b43ac2bb82eb846a47984895617b68da36d",
+      "sha256": "89091f4fca7da590a0adeb8f3e593b05466458a2edd49b9621ab7504f5352ec6",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-05-05T14:39:05Z"
+    },
+    {
+      "manifest": {
+        "name": "Spotify Converter",
+        "version": "2.0.6",
+        "author": "Audion Team",
+        "description": "Convert Spotify playlists to Audion playlists using Plugins",
+        "repo": "https://github.com/dupitydumb/spotify-to-audion",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/spotify-to-audion/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "network:fetch",
+          "ui:inject",
+          "library:write",
+          "library:read",
+          "storage:local"
+        ],
+        "ui_slots": null,
+        "icon": "icon.png",
+        "homepage": "https://github.com/dupitydumb/spotify-to-audion",
+        "category": "utility",
+        "tags": [
+          "converter",
+          "spotify",
+          "playlist"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/spotify-to-audion",
+      "repo_id": 1132259405,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/spotify-to-audion/main/plugin.json",
+      "commit_sha": "c6130f98dd80bdcb0f84de084baeef03886a9424",
+      "sha256": "a62ef8285a2f22f716f1aac561f939af2e7d3e82899ec3b273008155bfb7a4d3",
+      "stars": 1,
+      "downloads": 0,
+      "lastUpdated": "2026-05-09T17:16:47Z"
+    },
+    {
+      "manifest": {
+        "name": "Theme Customizer",
+        "version": "1.0.3",
+        "author": "Audion Team",
+        "description": "Transform Audion's look with stunning visual themes - from cyberpunk neon to cozy warmth",
+        "repo": "https://github.com/dupitydumb/theme-customizer",
+        "manifest_url": "https://raw.githubusercontent.com/dupitydumb/theme-customizer/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "ui:inject",
+          "storage:local"
+        ],
+        "ui_slots": null,
+        "icon": null,
+        "homepage": "https://github.com/dupitydumb/theme-customizer",
+        "category": "appearance",
+        "tags": [
+          "theme",
+          "customization",
+          "appearance",
+          "colors",
+          "ui"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/dupitydumb/theme-customizer",
+      "repo_id": 1130954263,
+      "owner_id": 37872714,
+      "manifest_url": "https://raw.githubusercontent.com/dupitydumb/theme-customizer/main/plugin.json",
+      "commit_sha": "47e85a58222f27d3753ebc77758ab3033e63cc6f",
+      "sha256": "30eaf876ae0dbf8c2350ba31c6672308615005b086fda5ccd618fcf454610c32",
+      "stars": 1,
+      "downloads": 0,
+      "lastUpdated": "2026-02-13T16:41:06Z"
     },
     {
       "manifest": {
@@ -740,7 +775,11 @@
       "curated": false,
       "verified": false,
       "repo": "https://github.com/Ek-Prem-Gatha/Saavan-Search",
+      "repo_id": 1187975314,
+      "owner_id": 269938067,
       "manifest_url": "https://raw.githubusercontent.com/Ek-Prem-Gatha/Saavan-Search/main/plugin.json",
+      "commit_sha": "2545747443be79e930b3d47428c4586f69d8963d",
+      "sha256": "bc831b264e7b1503f129e12b631e3abfaed1ef0e5210fc1ebe8b2f15c0a19a82",
       "stars": 2,
       "downloads": 0,
       "lastUpdated": "2026-11-24T12:45:40Z"
@@ -783,7 +822,11 @@
       "curated": false,
       "verified": false,
       "repo": "https://github.com/kesavarajsamipillai/audion-companion",
+      "repo_id": 1393638410,
+      "owner_id": 302359025,
       "manifest_url": "https://raw.githubusercontent.com/kesavarajsamipillai/audion-companion/main/plugin.json",
+      "commit_sha": "d0ed0ed034cbc5a12cbceec7703d8cfdd34874c7",
+      "sha256": "0ea9c72ea953ef006593491b71e564e8d6229d72cee2248ae857aa090c7f5239",
       "stars": 0,
       "downloads": 0,
       "lastUpdated": "2026-09-28T18:55:15Z"
@@ -826,7 +869,11 @@
       "curated": false,
       "verified": false,
       "repo": "https://github.com/kesavarajsamipillai/spotify-universal-importer",
+      "repo_id": 1393683634,
+      "owner_id": 302359025,
       "manifest_url": "https://raw.githubusercontent.com/kesavarajsamipillai/spotify-universal-importer/main/plugin.json",
+      "commit_sha": "6ae64481e7d5089982bd43470bbcdb8333993d29",
+      "sha256": "9621cd8e80e3a88c602d38633f8f299fcab6708bcfd1e6f5510c5deafda46111",
       "stars": 0,
       "downloads": 0,
       "lastUpdated": "2026-09-29T18:58:20Z"
@@ -871,7 +918,11 @@
       "curated": false,
       "verified": false,
       "repo": "https://github.com/kipavy/audion-universal-music-source",
+      "repo_id": 1321719904,
+      "owner_id": 88386090,
       "manifest_url": "https://raw.githubusercontent.com/kipavy/audion-universal-music-source/main/plugin.json",
+      "commit_sha": "a5b818f42106135336ea42f327aa9d0e08d92033",
+      "sha256": "9c630ed0c8df7d48116f2d6e3d72d566110f0a3c13d499f29b302fae6bfe65eb",
       "stars": 0,
       "downloads": 0,
       "lastUpdated": "2026-08-03T13:39:52Z"
