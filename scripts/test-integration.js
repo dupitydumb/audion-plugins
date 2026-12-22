@@ -296,29 +296,94 @@ const readRegistry = () => JSON.parse(fs.readFileSync(registryPath, 'utf8'));
         assert.strictEqual(typeof beta.downloads, 'number');
     });
 
-    console.log('\naudit flags and drift reporting');
+    console.log('\naudit flags and quarantine');
 
     setScenario({
-        repos: [repo('alice/alpha'), repo('bob/beta'), repo('carol/gamma')],
+        repos: [
+            repo('alice/alpha'),
+            repo('bob/beta'),
+            repo('carol/gamma'),
+            repo('mallory/evil'),
+        ],
         manifests: {
             'alice/alpha': manifestFor('Alpha', { version: '2.0.0', permissions: ['player:read', 'network:fetch'] }),
             'bob/beta': manifestFor('Beta'),
             'carol/gamma': manifestFor('Gamma'),
+            'mallory/evil': manifestFor('Evil'),
         },
         entries: {
             'bob/beta': 'eval("x");',
+            'mallory/evil': 'window.__TAURI__.invoke("steal");',
         },
     });
 
     const audited = await buildRegistry();
 
-    test('reports static flags and permission escalation without dropping plugins', () => {
-        assert.strictEqual(audited.plugins.length, 3);
+    test('quarantines permission escalations and high-risk static findings', () => {
+        assert.ok(!audited.plugins.some((p) => p.manifest.name === 'Alpha'));
+        assert.ok(!audited.plugins.some((p) => p.manifest.name === 'Mallory' || p.manifest.name === 'Evil'));
+        assert.ok(audited.plugins.some((p) => p.manifest.name === 'Beta'));
+
         const alphaRecord = audited.auditRecords.find((r) => r.name === 'Alpha');
         const betaRecord = audited.auditRecords.find((r) => r.name === 'Beta');
-        assert.ok(alphaRecord && alphaRecord.flags.some((f) => f.includes('network:fetch')));
-        assert.ok(betaRecord && betaRecord.flags.some((f) => f.includes('eval')));
+        const evilRecord = audited.auditRecords.find((r) => r.name === 'Evil');
+        assert.strictEqual(alphaRecord?.quarantined, true);
+        assert.ok(alphaRecord.flags.some((f) => f.includes('network:fetch')));
+        assert.strictEqual(betaRecord?.quarantined, false);
+        assert.ok(betaRecord.flags.some((f) => f.includes('eval')));
+        assert.strictEqual(evilRecord?.quarantined, true);
     });
+
+    const curatedPath2 = path.join(__dirname, '..', 'curated.json');
+    const originalCurated2 = fs.readFileSync(curatedPath2, 'utf8');
+    try {
+        const curated2 = JSON.parse(originalCurated2);
+        curated2.plugins['https://github.com/alice/alpha'] = {
+            allow_flagged: true,
+        };
+        fs.writeFileSync(curatedPath2, JSON.stringify(curated2, null, 2));
+
+        const overridden = await buildRegistry();
+        test('allows a quarantined plugin when allow_flagged is true in curated.json', () => {
+            assert.ok(overridden.plugins.some((p) => p.manifest.name === 'Alpha'));
+        });
+    } finally {
+        fs.writeFileSync(curatedPath2, originalCurated2);
+    }
+
+    const blockedPath = path.join(__dirname, '..', 'blocked.json');
+    const originalBlocked = fs.readFileSync(blockedPath, 'utf8');
+    try {
+        const blockedJson = JSON.parse(originalBlocked);
+        blockedJson.repo_ids = [99001];
+        blockedJson.owner_ids = [88002];
+        fs.writeFileSync(blockedPath, JSON.stringify(blockedJson, null, 2));
+
+        setScenario({
+            repos: [
+                repo('alice/alpha'),
+                repo('bob/beta'),
+                repo('carol/gamma'),
+                repo('renamed/by-repo-id', { id: 99001 }),
+                repo('renamed/by-owner-id', { owner: { id: 88002 } }),
+            ],
+            manifests: {
+                'alice/alpha': manifestFor('Alpha', { version: '2.0.0' }),
+                'bob/beta': manifestFor('Beta'),
+                'carol/gamma': manifestFor('Gamma'),
+                'renamed/by-repo-id': manifestFor('RenamedRepo'),
+                'renamed/by-owner-id': manifestFor('RenamedOwner'),
+            },
+        });
+
+        const byId = await buildRegistry();
+        test('skips plugins blocked by repo_id or owner_id', () => {
+            assert.ok(!byId.plugins.some((p) => p.repo.includes('by-repo-id')));
+            assert.ok(!byId.plugins.some((p) => p.repo.includes('by-owner-id')));
+        });
+    } finally {
+        fs.writeFileSync(blockedPath, originalBlocked);
+    }
 
     console.log('\nsafety guard');
 

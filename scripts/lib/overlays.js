@@ -61,6 +61,13 @@ function loadCurated() {
     return byRepo;
 }
 
+function normaliseIdList(value) {
+    if (!Array.isArray(value)) return [];
+    return value
+        .filter((v) => typeof v === 'number' || (typeof v === 'string' && v.trim() !== ''))
+        .map((v) => String(v).trim());
+}
+
 function loadBlocked() {
     const data = readJson(BLOCKED_PATH, {});
     const normaliseList = (value) =>
@@ -68,13 +75,17 @@ function loadBlocked() {
 
     return {
         repos: new Set(normaliseList(data.repos).map(normaliseRepo)),
+        repoIds: new Set(normaliseIdList(data.repo_ids)),
+        ownerIds: new Set(normaliseIdList(data.owner_ids)),
         authors: new Set(normaliseList(data.authors).map((a) => a.trim().toLowerCase())),
         names: new Set(normaliseList(data.names).map((n) => n.trim().toLowerCase())),
     };
 }
 
-function isBlocked(blocked, { repoUrl, author, name }) {
+function isBlocked(blocked, { repoUrl, repoId, ownerId, author, name }) {
     if (blocked.repos.has(normaliseRepo(repoUrl))) return true;
+    if (repoId !== undefined && repoId !== null && blocked.repoIds?.has(String(repoId).trim())) return true;
+    if (ownerId !== undefined && ownerId !== null && blocked.ownerIds?.has(String(ownerId).trim())) return true;
     if (author && blocked.authors.has(String(author).trim().toLowerCase())) return true;
     if (name && blocked.names.has(String(name).trim().toLowerCase())) return true;
     return false;

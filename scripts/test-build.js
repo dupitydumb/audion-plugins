@@ -129,17 +129,24 @@ test('normalises repo URLs for matching', () => {
     assert.strictEqual(normalised.size, 1, [...normalised].join(' | '));
 });
 
-test('blocklist matches on repo, author and name', () => {
+test('blocklist matches on repo, repo_id, owner_id, author and name', () => {
     const blocked = {
         repos: new Set([overlays.normaliseRepo('https://github.com/a/b')]),
+        repoIds: new Set(['12345']),
+        ownerIds: new Set(['67890']),
         authors: new Set(['spammer']),
         names: new Set(['test plugin']),
     };
 
     assert.strictEqual(overlays.isBlocked(blocked, { repoUrl: 'https://github.com/A/B.git' }), true);
+    assert.strictEqual(overlays.isBlocked(blocked, { repoUrl: 'https://github.com/x/y', repoId: 12345 }), true);
+    assert.strictEqual(overlays.isBlocked(blocked, { repoUrl: 'https://github.com/x/y', ownerId: '67890' }), true);
     assert.strictEqual(overlays.isBlocked(blocked, { repoUrl: 'https://github.com/x/y', author: 'Spammer' }), true);
     assert.strictEqual(overlays.isBlocked(blocked, { repoUrl: 'https://github.com/x/y', name: 'Test Plugin' }), true);
-    assert.strictEqual(overlays.isBlocked(blocked, { repoUrl: 'https://github.com/x/y', author: 'ok', name: 'fine' }), false);
+    assert.strictEqual(
+        overlays.isBlocked(blocked, { repoUrl: 'https://github.com/x/y', repoId: 1, ownerId: 2, author: 'ok', name: 'fine' }),
+        false
+    );
 });
 
 test('curation flags and overrides are applied', () => {
@@ -182,14 +189,14 @@ test('curated.json parses and is an object', () => {
 });
 
 test('blocked.json parses and lists arrays', () => {
-    for (const key of ['repos', 'authors', 'names']) {
+    for (const key of ['repos', 'repo_ids', 'owner_ids', 'authors', 'names']) {
         assert.ok(Array.isArray(realBlocked[key]), `${key} must be an array`);
     }
 });
 
 test('every curated entry uses a known key', () => {
     const allowed = new Set([
-        'curated', 'verified', 'featured', 'hidden', 'note',
+        'curated', 'verified', 'featured', 'hidden', 'allow_flagged', 'note',
         'name', 'description', 'category', 'tags', 'homepage', 'icon',
     ]);
     for (const [repo, entry] of Object.entries(realCurated.plugins || {})) {
@@ -209,13 +216,17 @@ test('computes deterministic SHA-256 hex digest', () => {
     assert.strictEqual(digest, audit.sha256Hex(Buffer.from('console.log("ok");')));
 });
 
-test('flags risky JS patterns without throwing', () => {
-    const flags = audit.scanEntry({
+test('flags risky JS patterns and quarantines only high-risk rules', () => {
+    const advisory = audit.assessEntry({ type: 'js', bytes: Buffer.from('const x = eval("1");') });
+    assert.ok(advisory.flags.some((f) => f.includes('eval')));
+    assert.deepStrictEqual(advisory.quarantineReasons, []);
+
+    const highRisk = audit.assessEntry({
         type: 'js',
-        bytes: Buffer.from('const x = eval("1"); const y = window.__TAURI__;'),
+        bytes: Buffer.from('const y = window.__TAURI__; require("child_process");'),
     });
-    assert.ok(flags.some((f) => f.includes('eval')));
-    assert.ok(flags.some((f) => f.includes('Tauri')));
+    assert.ok(highRisk.quarantineReasons.some((f) => f.includes('Tauri')));
+    assert.ok(highRisk.quarantineReasons.some((f) => f.includes('child_process')));
 });
 
 test('returns no flags for clean JS entry', () => {
@@ -227,11 +238,11 @@ test('returns no flags for clean JS entry', () => {
 });
 
 test('validates wasm magic bytes', () => {
-    assert.deepStrictEqual(audit.scanEntry({ type: 'wasm', bytes: Buffer.from([0x00, 0x61, 0x73, 0x6d, 0x01]) }), []);
-    assert.ok(audit.scanEntry({ type: 'wasm', bytes: Buffer.from('not-wasm') }).length > 0);
+    assert.deepStrictEqual(audit.assessEntry({ type: 'wasm', bytes: Buffer.from([0x00, 0x61, 0x73, 0x6d, 0x01]) }).quarantineReasons, []);
+    assert.ok(audit.assessEntry({ type: 'wasm', bytes: Buffer.from('not-wasm') }).quarantineReasons.length > 0);
 });
 
-test('detects permission escalation and verified plugin drift', () => {
+test('detects permission escalation as quarantine and verified commit drift as warn', () => {
     const prev = {
         verified: true,
         commit_sha: '1111111aaaaaaa',
@@ -244,18 +255,27 @@ test('detects permission escalation and verified plugin drift', () => {
         sha256: 'bbbb',
         manifest: { permissions: ['player:read', 'network:fetch'] },
     };
-    const flags = audit.detectDrift({ previousEntry: prev, nextEntry: next });
-    assert.ok(flags.some((f) => f.includes('network:fetch')));
-    assert.ok(flags.some((f) => f.includes('commit changed')));
+    const drift = audit.detectDrift({ previousEntry: prev, nextEntry: next });
+    assert.ok(drift.quarantineReasons.some((f) => f.includes('network:fetch')));
+    assert.ok(drift.flags.some((f) => f.includes('commit changed')));
+    assert.ok(!drift.quarantineReasons.some((f) => f.includes('commit changed')));
 });
 
 test('formats markdown audit report', () => {
     const md = audit.formatReport([
-        { repo: 'https://github.com/a/b', name: 'Beta', version: '1.0.0', verified: true, flags: ['uses eval()'] },
+        {
+            repo: 'https://github.com/a/b',
+            name: 'Beta',
+            version: '1.0.0',
+            verified: true,
+            quarantined: true,
+            flags: ['accesses Tauri globals directly'],
+        },
     ]);
     assert.ok(md.includes('Plugin Registry Security & Audit Report'));
     assert.ok(md.includes('[Beta](https://github.com/a/b)'));
-    assert.ok(md.includes('uses eval()'));
+    assert.ok(md.includes('quarantined'));
+    assert.ok(md.includes('accesses Tauri globals directly'));
 });
 
 console.log('\nsafety guards');
@@ -304,13 +324,22 @@ test('allows a removal at exactly the limit', () => {
 });
 
 test('does not count a blocked plugin against the loss budget', () => {
-    const previous = makePrevious(10);
+    const previous = {
+        plugins: Array.from({ length: 10 }, (_, i) => ({
+            repo: `https://github.com/o/r${i}`,
+            repo_id: 1000 + i,
+            owner_id: 2000 + i,
+            manifest: { name: `P${i}`, author: 'o' },
+        })),
+    };
     const blocked = {
         repos: new Set([overlays.normaliseRepo('https://github.com/o/r0')]),
+        repoIds: new Set(['1001']),
+        ownerIds: new Set(['2002']),
         authors: new Set(),
         names: new Set(),
     };
-    const next = previous.plugins.filter((p) => p.repo !== 'https://github.com/o/r0');
+    const next = previous.plugins.slice(3);
     const result = guards.checkGuards(previous, next, noCuration, blocked, overlays);
     assert.strictEqual(result.ok, true);
 });

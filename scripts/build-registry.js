@@ -121,13 +121,13 @@ function buildManifest(manifest, repo) {
     };
 }
 
-function checkGuards(previous, plugins, curated, blocked) {
+function checkGuards(previous, plugins, curated, blocked, quarantinedRepos) {
     if (MODE.force) {
         warn('   ! --force given, skipping safety guards');
         return;
     }
 
-    const result = guards.checkGuards(previous, plugins, curated, blocked, overlays);
+    const result = guards.checkGuards(previous, plugins, curated, blocked, overlays, quarantinedRepos);
     if (result.ok) return;
 
     for (const repoUrl of result.missing.slice(0, 10)) warn(`   - missing: ${repoUrl}`);
@@ -151,6 +151,7 @@ async function buildRegistry() {
 
     const plugins = [];
     const auditRecords = [];
+    const quarantinedRepos = new Set();
 
     for (const repo of repos) {
         log(`Checking: ${repo.full_name}`);
@@ -188,6 +189,8 @@ async function buildRegistry() {
         if (
             overlays.isBlocked(blocked, {
                 repoUrl: repo.html_url,
+                repoId: repo.id,
+                ownerId: repo.owner?.id,
                 author: manifest.author,
                 name: manifest.name,
             })
@@ -209,9 +212,7 @@ async function buildRegistry() {
         }
 
         const sha256 = audit.sha256Hex(entryBytes);
-        const entryFlags = audit.scanEntry({ type: manifest.type, bytes: entryBytes });
-
-        log(`  ✓ ${manifest.name}@${manifest.version}`);
+        const entryAssessment = audit.assessEntry({ type: manifest.type, bytes: entryBytes });
 
         // Stats are advisory. A failure here degrades the numbers, not the
         // catalog, so fall back to the previous value rather than aborting.
@@ -228,6 +229,8 @@ async function buildRegistry() {
             curated: false,
             verified: false,
             repo: repo.html_url,
+            repo_id: repo.id ?? null,
+            owner_id: repo.owner?.id ?? null,
             manifest_url: `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/plugin.json`,
             commit_sha: commitSha,
             sha256,
@@ -236,15 +239,18 @@ async function buildRegistry() {
             lastUpdated: repo.pushed_at || repo.updated_at || null,
         };
 
-        const merged = overlays.applyCuration(entry, curated.get(overlays.normaliseRepo(repo.html_url)));
+        const curation = curated.get(overlays.normaliseRepo(repo.html_url));
+        const merged = overlays.applyCuration(entry, curation);
 
         if (merged === null) {
             log(`  – hidden by curated.json`);
             continue;
         }
 
-        const driftFlags = audit.detectDrift({ previousEntry, nextEntry: merged });
-        const flags = [...entryFlags, ...driftFlags];
+        const drift = audit.detectDrift({ previousEntry, nextEntry: merged });
+        const flags = [...entryAssessment.flags, ...drift.flags];
+        const quarantineReasons = [...entryAssessment.quarantineReasons, ...drift.quarantineReasons];
+        const shouldQuarantine = quarantineReasons.length > 0 && curation?.allow_flagged !== true;
 
         if (flags.length > 0) {
             for (const flag of flags) {
@@ -255,14 +261,22 @@ async function buildRegistry() {
                 name: merged.manifest.name,
                 version: merged.manifest.version,
                 verified: merged.verified === true,
+                quarantined: shouldQuarantine,
                 flags,
             });
         }
 
+        if (shouldQuarantine) {
+            quarantinedRepos.add(repo.html_url);
+            log(`  ✖ quarantined: ${quarantineReasons.join('; ')}`);
+            continue;
+        }
+
+        log(`  ✓ ${manifest.name}@${manifest.version}`);
         plugins.push(merged);
     }
 
-    checkGuards(previous, plugins, curated, blocked);
+    checkGuards(previous, plugins, curated, blocked, quarantinedRepos);
 
     const sorted = sortPlugins(plugins);
     const next = {
@@ -300,7 +314,9 @@ function validate() {
     const blocked = overlays.loadBlocked();
 
     log(`curated.json: ${curated.size} entries`);
-    log(`blocked.json: ${blocked.repos.size} repos, ${blocked.authors.size} authors, ${blocked.names.size} names`);
+    log(
+        `blocked.json: ${blocked.repos.size} repos, ${blocked.repoIds.size} repo_ids, ${blocked.ownerIds.size} owner_ids, ${blocked.authors.size} authors, ${blocked.names.size} names`
+    );
 
     const registry = readJsonIfExists(REGISTRY_PATH);
     if (registry) {

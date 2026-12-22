@@ -18,7 +18,7 @@ const MAX_LOSS_RATIO = 0.2;
  * @param {object}   overlays  the overlays module (for matching helpers)
  * @returns {{ ok: boolean, problems: string[], missing: string[] }}
  */
-function checkGuards(previous, next, curated, blocked, overlays) {
+function checkGuards(previous, next, curated, blocked, overlays, quarantinedRepos = new Set()) {
     const empty = { ok: true, problems: [], missing: [] };
 
     if (!previous || !Array.isArray(previous.plugins) || previous.plugins.length === 0) {
@@ -28,16 +28,19 @@ function checkGuards(previous, next, curated, blocked, overlays) {
     const previousRepos = previous.plugins.map((p) => p.repo);
     const nextRepos = new Set(next.map((p) => p.repo));
 
-    // Repos that left because a maintainer blocked or hid them are expected and
-    // must not count against the loss budget.
+    // Repos that left because a maintainer blocked, hid, or quarantined them
+    // are expected and must not count against the loss budget.
     const expected = new Set(
         previous.plugins
             .filter((plugin) => {
+                if (quarantinedRepos.has(plugin.repo)) return true;
                 const curation = curated.get(overlays.normaliseRepo(plugin.repo));
                 return (
                     curation?.hidden === true ||
                     overlays.isBlocked(blocked, {
                         repoUrl: plugin.repo,
+                        repoId: plugin.repo_id,
+                        ownerId: plugin.owner_id,
                         author: plugin.manifest?.author,
                         name: plugin.manifest?.name,
                     })

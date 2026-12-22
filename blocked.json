@@ -1,8 +1,10 @@
 {
-    "_comment": "Repos, authors and plugin names that must never appear in the registry. Matching is case-insensitive. Authors and names block every plugin by that author / with that display name, so use them only when the repo URL alone is not enough.",
+    "_comment": "Repos, immutable GitHub repo_ids/owner_ids, authors and plugin names that must never appear in the registry. Prefer repo_ids/owner_ids to prevent bypass via rename or transfer. String matching is case-insensitive.",
     "repos": [
         "github.com/SmileofHaven/audion-spotify-test"
     ],
+    "repo_ids": [],
+    "owner_ids": [],
     "authors": [],
     "names": [
         "Test Plugin. DO NOT INSTALL"
