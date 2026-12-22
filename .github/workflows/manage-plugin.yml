@@ -1,0 +1,77 @@
+name: Manage Plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Action to apply'
+        type: choice
+        required: true
+        options:
+          - allow_flagged
+          - verify
+          - curate
+          - feature
+          - hide
+          - unhide
+          - revoke_allow
+          - block
+      repo_url:
+        description: 'GitHub repository URL (e.g. https://github.com/owner/repo)'
+        type: string
+        required: true
+      note:
+        description: 'Optional maintainer note (for curated.json actions)'
+        type: string
+        required: false
+        default: ''
+      rebuild:
+        description: 'Rebuild registry.json immediately after updating overlay'
+        type: boolean
+        default: true
+
+concurrency:
+  group: update-registry
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  manage-plugin:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout registry repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Update overlay file
+        env:
+          MANAGE_ACTION: ${{ inputs.action }}
+          MANAGE_REPO: ${{ inputs.repo_url }}
+          MANAGE_NOTE: ${{ inputs.note }}
+        run: node scripts/manage-plugin.js
+
+      - name: Validate overlay files
+        run: node scripts/build-registry.js --validate
+
+      - name: Rebuild registry
+        if: ${{ inputs.rebuild }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-registry.js --mirror-ext
+
+      - name: Commit and push changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        env:
+          ACTION: ${{ inputs.action }}
+          REPO_URL: ${{ inputs.repo_url }}
+        with:
+          commit_message: 'chore: ${{ inputs.action }} plugin ${{ inputs.repo_url }}'
+          commit_author: 'audion-registry-bot <bot@users.noreply.github.com>'
+          file_pattern: 'curated.json blocked.json registry/main/registry.json'

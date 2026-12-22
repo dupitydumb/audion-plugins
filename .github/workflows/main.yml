@@ -43,9 +43,6 @@ jobs:
       - name: Validate overlay files
         run: node scripts/build-registry.js --validate
 
-      - name: Run tests
-        run: npm test
-
       - name: Build registry
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

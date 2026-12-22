@@ -344,6 +344,49 @@ test('normalises slugs and mirrors only curated/verified plugins without package
     assert.strictEqual(mirror.shouldMirrorPlugin({ curated: true, package: { url: 'x' } }), false);
 });
 
+console.log('\nmanage plugin helper');
+
+const managePlugin = require('./manage-plugin');
+
+test('parses and normalises GitHub repo URLs', () => {
+    const parsed = managePlugin.parseGitHubRepoUrl('https://www.github.com/Owner/Repo.git/');
+    assert.strictEqual(parsed.normalised, 'github.com/owner/repo');
+    assert.strictEqual(parsed.url, 'https://github.com/owner/repo');
+    assert.throws(() => managePlugin.parseGitHubRepoUrl('https://evil.example/a/b'));
+});
+
+test('applies allow_flagged, verify, and block without losing existing entries', () => {
+    const baseCurated = {
+        plugins: {
+            'https://github.com/Owner/Existing': { curated: true, verified: true },
+        },
+    };
+    const baseBlocked = { repos: [], repo_ids: [], owner_ids: [], authors: [], names: [] };
+
+    const allowed = managePlugin.applyAction({
+        curated: baseCurated,
+        blocked: baseBlocked,
+        action: 'allow_flagged',
+        repoInput: 'https://github.com/owner/existing/',
+        note: 'Reviewed OK',
+    });
+    assert.strictEqual(allowed.target, 'curated');
+    const existing = allowed.curated.plugins['https://github.com/Owner/Existing'];
+    assert.strictEqual(existing.verified, true);
+    assert.strictEqual(existing.allow_flagged, true);
+    assert.strictEqual(existing.note, 'Reviewed OK');
+    assert.strictEqual(Object.keys(allowed.curated.plugins).length, 1);
+
+    const blocked = managePlugin.applyAction({
+        curated: baseCurated,
+        blocked: baseBlocked,
+        action: 'block',
+        repoInput: 'https://github.com/Bad/Plugin',
+    });
+    assert.strictEqual(blocked.target, 'blocked');
+    assert.deepStrictEqual(blocked.blocked.repos, ['github.com/bad/plugin']);
+});
+
 console.log('\nsafety guards');
 
 const guards = require('./lib/guards');
