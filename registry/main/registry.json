@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-22T04:48:54.358Z",
+  "updated_at": "2026-12-22T05:10:10.613Z",
   "plugins": [
     {
       "manifest": {
@@ -229,6 +229,46 @@
         "format": "zip",
         "mirrored": true
       }
+    },
+    {
+      "manifest": {
+        "name": "Amazon Music Metadata",
+        "version": "1.0.0",
+        "author": "00xx22",
+        "description": "Amazon Music metadata provider for searching tracks, albums, and artists with high-resolution artwork and catalog details.",
+        "repo": "https://github.com/donotaddzv/amazon-music-metadata",
+        "manifest_url": "https://raw.githubusercontent.com/donotaddzv/amazon-music-metadata/main/plugin.json",
+        "type": "js",
+        "entry": "index.js",
+        "permissions": [
+          "network:fetch",
+          "storage:local"
+        ],
+        "ui_slots": null,
+        "icon": "icon.png",
+        "homepage": "https://github.com/donotaddzv/amazon-music-metadata",
+        "category": "metadata",
+        "tags": [
+          "amazon-music",
+          "metadata",
+          "catalog",
+          "search",
+          "cover-art"
+        ],
+        "min_version": null,
+        "license": "MIT"
+      },
+      "curated": false,
+      "verified": false,
+      "repo": "https://github.com/donotaddzv/amazon-music-metadata",
+      "repo_id": 1506603143,
+      "owner_id": 195631081,
+      "manifest_url": "https://raw.githubusercontent.com/donotaddzv/amazon-music-metadata/main/plugin.json",
+      "commit_sha": "71d543e390e81647b51220f2c9948588844bc737",
+      "sha256": "6510fd0b627b1ae9c3051279dce133c60707eefa415c64f89c1e782b5fe28fac",
+      "stars": 0,
+      "downloads": 0,
+      "lastUpdated": "2026-12-22T05:08:58Z"
     },
     {
       "manifest": {
