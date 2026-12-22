@@ -27,6 +27,7 @@ const guards = require('./lib/guards');
 const audit = require('./lib/audit');
 const packageLib = require('./lib/package');
 const mirror = require('./lib/mirror');
+const notify = require('./lib/notify');
 
 const TOPIC = 'audion-plugins';
 const OUTPUT_DIR = process.env.AUDION_REGISTRY_OUTPUT
@@ -342,6 +343,21 @@ async function buildRegistry() {
 
     if (process.env.GITHUB_STEP_SUMMARY && !MODE.dryRun) {
         fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${audit.formatReport(auditRecords)}\n`);
+    }
+
+    const diff = previous && Array.isArray(previous.plugins) && previous.plugins.length > 0
+        ? notify.diffRegistry(previous, next)
+        : null;
+    const discordWebhookUrl = process.env.DISCORD_WEBHOOK_URL;
+
+    if (discordWebhookUrl && !MODE.dryRun && diff?.hasChanges) {
+        const payload = notify.buildDiscordPayload(diff);
+        if (payload) {
+            await notify
+                .sendDiscordWebhook(discordWebhookUrl, payload)
+                .then(() => log('✓ Discord notification sent'))
+                .catch((err) => warn(`! Discord notification failed: ${err.message}`));
+        }
     }
 
     log(

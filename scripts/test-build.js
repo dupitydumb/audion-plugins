@@ -387,6 +387,46 @@ test('applies allow_flagged, verify, and block without losing existing entries',
     assert.deepStrictEqual(blocked.blocked.repos, ['github.com/bad/plugin']);
 });
 
+console.log('\ndiscord notifications');
+
+const notify = require('./lib/notify');
+
+test('validates Discord webhook URLs', () => {
+    assert.strictEqual(notify.isValidDiscordWebhookUrl('https://discord.com/api/webhooks/123/abc'), true);
+    assert.strictEqual(notify.isValidDiscordWebhookUrl('https://discordapp.com/api/webhooks/123/abc'), true);
+    assert.strictEqual(notify.isValidDiscordWebhookUrl('http://discord.com/api/webhooks/123/abc'), false);
+    assert.strictEqual(notify.isValidDiscordWebhookUrl('https://evil.example/api/webhooks/123/abc'), false);
+});
+
+test('diffs added, updated, and removed plugins', () => {
+    const previous = {
+        plugins: [
+            { repo: 'https://github.com/a/one', manifest: { name: 'One', version: '1.0.0', author: 'A' } },
+            { repo: 'https://github.com/b/two', manifest: { name: 'Two', version: '1.0.0', author: 'B' } },
+        ],
+    };
+    const next = {
+        plugins: [
+            { repo: 'https://github.com/a/one', manifest: { name: 'One', version: '1.1.0', author: 'A' } },
+            { repo: 'https://github.com/c/three', manifest: { name: 'Three', version: '0.1.0', author: 'C' } },
+        ],
+    };
+    const diff = notify.diffRegistry(previous, next);
+    assert.strictEqual(diff.hasChanges, true);
+    assert.strictEqual(diff.added.length, 1);
+    assert.strictEqual(diff.added[0].name, 'Three');
+    assert.strictEqual(diff.updated.length, 1);
+    assert.strictEqual(diff.updated[0].fromVersion, '1.0.0');
+    assert.strictEqual(diff.updated[0].toVersion, '1.1.0');
+    assert.strictEqual(diff.removed.length, 1);
+    assert.strictEqual(diff.removed[0].name, 'Two');
+
+    const payload = notify.buildDiscordPayload(diff);
+    assert.deepStrictEqual(payload.allowed_mentions, { parse: [] });
+    assert.strictEqual(payload.embeds.length, 3);
+    assert.strictEqual(notify.buildDiscordPayload(notify.diffRegistry(next, next)), null);
+});
+
 console.log('\nsafety guards');
 
 const guards = require('./lib/guards');
