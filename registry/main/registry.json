@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-22T06:38:55.659Z",
+  "updated_at": "2026-12-22T14:14:32.509Z",
   "plugins": [
     {
       "manifest": {
@@ -317,9 +317,9 @@
     {
       "manifest": {
         "name": "Fullscreen Studio",
-        "version": "1.1.0",
+        "version": "2.0.0",
         "author": "Audion Community",
-        "description": "Customize and refine Audion's fullscreen player with Apple Music inspired presets, layout modes, translucent controls, lyrics typography, and a live in-fullscreen editor.",
+        "description": "Customize Audion's fullscreen player with rearrangeable desktop & mobile component blocks, custom fonts, custom accent tints, glass & scrubber tuning, screen-size awareness, user presets, and a live in-fullscreen editor.",
         "repo": "https://github.com/donotaddzv/fullscreen-studio",
         "manifest_url": "https://raw.githubusercontent.com/donotaddzv/fullscreen-studio/main/plugin.json",
         "type": "js",
@@ -332,7 +332,7 @@
         "ui_slots": [
           "playerbar:menu"
         ],
-        "icon": "settings.png",
+        "icon": null,
         "homepage": "https://github.com/donotaddzv/fullscreen-studio",
         "category": "appearance",
         "tags": [
@@ -341,6 +341,7 @@
           "customization",
           "lyrics",
           "layout",
+          "fonts",
           "ui"
         ],
         "min_version": null,
@@ -352,11 +353,11 @@
       "repo_id": 1506686328,
       "owner_id": 195631081,
       "manifest_url": "https://raw.githubusercontent.com/donotaddzv/fullscreen-studio/main/plugin.json",
-      "commit_sha": "487284f9ab40d00d797afda11d287baaf0e646c7",
-      "sha256": "e16efea0980edf014895e2e8303fae74407205b83ddcc5b776d6f43527e56588",
+      "commit_sha": "412ea7a982dc44cd5c6af682eb53b6605f54d477",
+      "sha256": "c211b81cb12084c779adc5b38a3acd492f09892814451d1522ebcd9242a901e7",
       "stars": 0,
       "downloads": 0,
-      "lastUpdated": "2026-12-22T06:34:52Z"
+      "lastUpdated": "2026-12-22T08:47:20Z"
     },
     {
       "manifest": {
