@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-22T05:52:08.164Z",
+  "updated_at": "2026-12-22T06:37:02.742Z",
   "plugins": [
     {
       "manifest": {
@@ -273,8 +273,8 @@
     {
       "manifest": {
         "name": "Apple Music Motion Cover",
-        "version": "1.0.0",
-        "author": "nobody",
+        "version": "1.1.0",
+        "author": "dupitydumb",
         "description": "Fetches and plays animated video album covers from Apple Music across the player bar, fullscreen player, and album detail views.",
         "repo": "https://github.com/donotaddzv/apple-music-motion-cover",
         "manifest_url": "https://raw.githubusercontent.com/donotaddzv/apple-music-motion-cover/main/plugin.json",
@@ -308,11 +308,11 @@
       "repo_id": 1506633914,
       "owner_id": 195631081,
       "manifest_url": "https://raw.githubusercontent.com/donotaddzv/apple-music-motion-cover/main/plugin.json",
-      "commit_sha": "049dd3d37676cd619cae58c87107b1fb89de041d",
-      "sha256": "efbbe46394460443b1191a0ff3717f96a0d96ada50d814573b1b4333a9928888",
+      "commit_sha": "37e08e732b12568f2b6e846899ef94c4b2808f55",
+      "sha256": "32429727b5278114654f375eb0d12e518ae63678814b6c6366a645da325dffab",
       "stars": 0,
       "downloads": 0,
-      "lastUpdated": "2026-12-22T05:48:23Z"
+      "lastUpdated": "2026-12-22T06:35:41Z"
     },
     {
       "manifest": {
