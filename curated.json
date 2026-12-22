@@ -12,11 +12,23 @@
     "plugins": {
         "https://github.com/dupitydumb/youtub-music": {
             "curated": true,
-            "verified": true
+            "verified": true,
+            "featured": true
+        },
+        "https://github.com/dupitydumb/soundcloud-stream": {
+            "curated": true,
+            "verified": true,
+            "featured": true
         },
         "https://github.com/dupitydumb/itunes-meta": {
             "curated": true,
-            "verified": true
+            "verified": true,
+            "featured": true
+        },
+        "https://github.com/dupitydumb/metadata-fixer": {
+            "curated": true,
+            "verified": true,
+            "featured": true
         }
     }
 }
