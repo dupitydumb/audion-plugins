@@ -278,6 +278,72 @@ test('formats markdown audit report', () => {
     assert.ok(md.includes('accesses Tauri globals directly'));
 });
 
+console.log('\nrelease packages (.ext)');
+
+const packageLib = require('./lib/package');
+
+test('finds a .ext release asset case-insensitively', () => {
+    const asset = packageLib.findExtAsset({
+        tag_name: 'v1.2.3',
+        assets: [
+            { name: 'checksums.txt', browser_download_url: 'https://example.com/c.txt', size: 10 },
+            { name: 'Plugin-1.2.3.EXT', browser_download_url: 'https://example.com/p.ext', size: 100 },
+        ],
+    });
+    assert.strictEqual(asset?.name, 'Plugin-1.2.3.EXT');
+    assert.strictEqual(packageLib.findExtAsset({ tag_name: 'v1.0.0', assets: [] }), null);
+});
+
+test('builds package metadata with zip and raw detection', () => {
+    const zipBytes = Buffer.concat([packageLib.ZIP_MAGIC, Buffer.from('demo')]);
+    const zipPkg = packageLib.buildPackageInfo({
+        release: { tag_name: 'v2.0.0' },
+        asset: { name: 'demo.ext', browser_download_url: 'https://example.com/demo.ext' },
+        bytes: zipBytes,
+        fallbackVersion: '1.0.0',
+    });
+    assert.strictEqual(zipPkg.version, '2.0.0');
+    assert.strictEqual(zipPkg.tag, 'v2.0.0');
+    assert.strictEqual(zipPkg.format, 'zip');
+    assert.strictEqual(zipPkg.size, zipBytes.length);
+    assert.match(zipPkg.sha256, /^[0-9a-f]{64}$/);
+
+    const rawPkg = packageLib.buildPackageInfo({
+        release: { tag_name: '1.5.0' },
+        asset: { name: 'raw.ext', browser_download_url: 'https://example.com/raw.ext' },
+        bytes: Buffer.from('Audion.register({})'),
+        fallbackVersion: '1.0.0',
+    });
+    assert.strictEqual(rawPkg.format, 'raw');
+    assert.strictEqual(rawPkg.version, '1.5.0');
+});
+
+console.log('\nrelease mirror (.ext zip builder)');
+
+const mirror = require('./lib/mirror');
+
+test('builds a valid stored ZIP archive with plugin.json and entry', () => {
+    const zip = mirror.buildZip([
+        { name: 'plugin.json', data: Buffer.from('{"name":"Demo"}') },
+        { name: 'index.js', data: Buffer.from('Audion.register({});') },
+    ]);
+    // Local file header signature at start, EOCD signature near end.
+    assert.strictEqual(zip.readUInt32LE(0), 0x04034b50);
+    assert.strictEqual(zip.readUInt32LE(zip.length - 22), 0x06054b50);
+    assert.strictEqual(zip.readUInt16LE(zip.length - 12), 2); // 2 entries
+    assert.ok(zip.includes(Buffer.from('plugin.json')));
+    assert.ok(zip.includes(Buffer.from('index.js')));
+    assert.strictEqual(mirror.crc32(Buffer.from('123456789')), 0xcbf43926);
+});
+
+test('normalises slugs and mirrors only curated/verified plugins without packages', () => {
+    assert.strictEqual(mirror.toSlug('My_Cool Plugin!!'), 'my-cool-plugin');
+    assert.strictEqual(mirror.shouldMirrorPlugin({ curated: true, verified: false }), true);
+    assert.strictEqual(mirror.shouldMirrorPlugin({ curated: false, verified: true }), true);
+    assert.strictEqual(mirror.shouldMirrorPlugin({ curated: false, verified: false }), false);
+    assert.strictEqual(mirror.shouldMirrorPlugin({ curated: true, package: { url: 'x' } }), false);
+});
+
 console.log('\nsafety guards');
 
 const guards = require('./lib/guards');

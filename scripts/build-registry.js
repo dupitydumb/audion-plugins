@@ -25,6 +25,8 @@ const manifestLib = require('./lib/manifest');
 const overlays = require('./lib/overlays');
 const guards = require('./lib/guards');
 const audit = require('./lib/audit');
+const packageLib = require('./lib/package');
+const mirror = require('./lib/mirror');
 
 const TOPIC = 'audion-plugins';
 const OUTPUT_DIR = process.env.AUDION_REGISTRY_OUTPUT
@@ -37,6 +39,7 @@ const MODE = {
     validate: args.has('--validate'),
     dryRun: args.has('--dry-run'),
     force: args.has('--force'),
+    mirrorExt: args.has('--mirror-ext') || process.env.AUDION_MIRROR_EXT === 'true',
 };
 
 const token = process.env.GITHUB_TOKEN || undefined;
@@ -224,6 +227,25 @@ async function buildRegistry() {
                 return previousEntry?.downloads ?? 0;
             });
 
+        // Release `.ext` packages are advisory: if present, we download and hash
+        // the archive so clients can install an immutable versioned artifact.
+        const releasePackage = await github
+            .getLatestRelease(repo.full_name, { token })
+            .then((release) =>
+                packageLib.resolveReleasePackage(release, {
+                    fetchUrlBytes: github.fetchUrlBytes,
+                    fallbackVersion: manifest.version,
+                })
+            )
+            .catch((err) => {
+                warn(`  ! release package unavailable: ${err.message}`);
+                return { pkg: previousEntry?.package ?? null, warning: null };
+            });
+
+        if (releasePackage.warning) {
+            warn(`  ! package: ${releasePackage.warning}`);
+        }
+
         const entry = {
             manifest: buildManifest(manifest, repo),
             curated: false,
@@ -238,6 +260,10 @@ async function buildRegistry() {
             downloads,
             lastUpdated: repo.pushed_at || repo.updated_at || null,
         };
+
+        if (releasePackage.pkg) {
+            entry.package = releasePackage.pkg;
+        }
 
         const curation = curated.get(overlays.normaliseRepo(repo.html_url));
         const merged = overlays.applyCuration(entry, curation);
@@ -270,6 +296,28 @@ async function buildRegistry() {
             quarantinedRepos.add(repo.html_url);
             log(`  ✖ quarantined: ${quarantineReasons.join('; ')}`);
             continue;
+        }
+
+        if (MODE.mirrorExt && !MODE.dryRun && mirror.shouldMirrorPlugin(merged)) {
+            const mirrored = await mirror
+                .mirrorPluginPackage({
+                    entry: merged,
+                    manifest,
+                    entryBytes,
+                    previousEntry,
+                    token,
+                })
+                .catch((err) => {
+                    warn(`  ! mirror upload unavailable: ${err.message}`);
+                    return { pkg: previousEntry?.package?.mirrored ? previousEntry.package : null, warning: null };
+                });
+
+            if (mirrored.warning) {
+                warn(`  ! mirror: ${mirrored.warning}`);
+            }
+            if (mirrored.pkg) {
+                merged.package = mirrored.pkg;
+            }
         }
 
         log(`  ✓ ${manifest.name}@${manifest.version}`);

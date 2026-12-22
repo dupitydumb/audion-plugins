@@ -67,14 +67,16 @@ const manifestFor = (name, extra = {}) => ({
 
 // manifest.js destructures fetchText and fetchBytes at require time, so the
 // stub must read mutable state rather than be reassigned between scenarios.
-let scenario = { repos: [], manifests: {}, entries: {}, commits: {}, downloads: {}, failOn: [] };
+let scenario = { repos: [], manifests: {}, entries: {}, commits: {}, releases: {}, releaseAssets: {}, downloads: {}, failOn: [] };
 
 const setScenario = (next) => {
-    scenario = { repos: [], manifests: {}, entries: {}, commits: {}, downloads: {}, failOn: [], ...next };
+    scenario = { repos: [], manifests: {}, entries: {}, commits: {}, releases: {}, releaseAssets: {}, downloads: {}, failOn: [], ...next };
 };
 
 github.searchTopicRepos = async () => scenario.repos;
 github.getBranchSha = async (fullName) => scenario.commits[fullName] ?? `sha-${fullName.replace('/', '-')}`;
+github.getLatestRelease = async (fullName) => scenario.releases[fullName] ?? null;
+github.fetchUrlBytes = async (url) => scenario.releaseAssets[url] ?? null;
 github.getReleaseDownloads = async (fullName) => {
     if (scenario.failOn.includes(fullName)) throw new github.HttpError(403, `releases ${fullName}`);
     return scenario.downloads[fullName] ?? 0;
@@ -384,6 +386,64 @@ const readRegistry = () => JSON.parse(fs.readFileSync(registryPath, 'utf8'));
     } finally {
         fs.writeFileSync(blockedPath, originalBlocked);
     }
+
+    console.log('\nrelease .ext package detection');
+
+    const extUrl = 'https://github.com/alice/alpha/releases/download/v2.1.0/alpha.ext';
+    setScenario({
+        repos: [repo('alice/alpha'), repo('bob/beta'), repo('carol/gamma')],
+        manifests: {
+            'alice/alpha': manifestFor('Alpha', { version: '2.1.0' }),
+            'bob/beta': manifestFor('Beta'),
+            'carol/gamma': manifestFor('Gamma'),
+        },
+        releases: {
+            'alice/alpha': {
+                tag_name: 'v2.1.0',
+                assets: [{ name: 'alpha.ext', browser_download_url: extUrl, size: 8 }],
+            },
+        },
+        releaseAssets: {
+            [extUrl]: Buffer.concat([Buffer.from([0x50, 0x4b, 0x03, 0x04]), Buffer.from('test')]),
+        },
+    });
+
+    const withExt = await buildRegistry();
+
+    test('attaches package metadata when a .ext release asset exists', () => {
+        const alpha = withExt.plugins.find((p) => p.manifest.name === 'Alpha');
+        const beta = withExt.plugins.find((p) => p.manifest.name === 'Beta');
+        assert.ok(alpha.package);
+        assert.strictEqual(alpha.package.url, extUrl);
+        assert.strictEqual(alpha.package.version, '2.1.0');
+        assert.strictEqual(alpha.package.tag, 'v2.1.0');
+        assert.strictEqual(alpha.package.format, 'zip');
+        assert.match(alpha.package.sha256, /^[0-9a-f]{64}$/);
+        assert.strictEqual(beta.package, undefined);
+    });
+
+    await testAsync('skips oversized .ext release assets with a warning', async () => {
+        const packageLib = require('./lib/package');
+        const result = await packageLib.resolveReleasePackage(
+            {
+                tag_name: 'v1.0.0',
+                assets: [
+                    {
+                        name: 'huge.ext',
+                        browser_download_url: 'https://example.com/huge.ext',
+                        size: packageLib.MAX_PACKAGE_BYTES + 1,
+                    },
+                ],
+            },
+            {
+                fetchUrlBytes: async () => {
+                    throw new Error('should not download oversized asset');
+                },
+            }
+        );
+        assert.strictEqual(result.pkg, null);
+        assert.ok(result.warning && result.warning.includes('exceeds'));
+    });
 
     console.log('\nsafety guard');
 

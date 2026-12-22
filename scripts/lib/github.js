@@ -147,6 +147,72 @@ async function fetchBytes(hostname, path) {
     return res.buffer ?? Buffer.from(res.body, 'utf8');
 }
 
+function fetchUrlBytes(url, { redirectsLeft = 5 } = {}) {
+    return new Promise((resolve, reject) => {
+        let parsed;
+        try {
+            parsed = new URL(url);
+        } catch (err) {
+            reject(err);
+            return;
+        }
+
+        if (parsed.protocol !== 'https:') {
+            reject(new Error(`Refusing non-HTTPS URL: ${url}`));
+            return;
+        }
+
+        const req = https.request(
+            {
+                hostname: parsed.hostname,
+                path: `${parsed.pathname}${parsed.search}`,
+                method: 'GET',
+                headers: { 'User-Agent': USER_AGENT, Accept: 'application/octet-stream' },
+            },
+            (res) => {
+                const status = res.statusCode || 0;
+                if (status >= 300 && status < 400 && res.headers.location && redirectsLeft > 0) {
+                    res.resume();
+                    const nextUrl = new URL(res.headers.location, url).href;
+                    resolve(fetchUrlBytes(nextUrl, { redirectsLeft: redirectsLeft - 1 }));
+                    return;
+                }
+
+                if (status === 404) {
+                    res.resume();
+                    resolve(null);
+                    return;
+                }
+
+                if (status !== 200) {
+                    res.resume();
+                    reject(new HttpError(status, url, res.headers));
+                    return;
+                }
+
+                const chunks = [];
+                res.on('data', (chunk) => chunks.push(chunk));
+                res.on('end', () => resolve(Buffer.concat(chunks)));
+            }
+        );
+
+        req.on('error', reject);
+        req.setTimeout(REQUEST_TIMEOUT_MS, () => {
+            req.destroy(new Error(`Request timeout after ${REQUEST_TIMEOUT_MS}ms: ${url}`));
+        });
+        req.end();
+    });
+}
+
+async function getLatestRelease(fullName, { token } = {}) {
+    const { status, data } = await fetchJson(
+        GITHUB_API,
+        `/repos/${fullName}/releases/latest`,
+        { token }
+    );
+    return status === 200 && data ? data : null;
+}
+
 async function getBranchSha(fullName, branch, { token } = {}) {
     const { status, data } = await fetchJson(
         GITHUB_API,
@@ -224,7 +290,9 @@ module.exports = {
     fetchJson,
     fetchText,
     fetchBytes,
+    fetchUrlBytes,
     getBranchSha,
+    getLatestRelease,
     searchTopicRepos,
     getRepo,
     getReleaseDownloads,
