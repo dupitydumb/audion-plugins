@@ -50,7 +50,7 @@ jobs:
         run: node scripts/build-registry.js --mirror-ext ${{ inputs.force && '--force' || '' }}
 
       - name: Commit and push changes
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: 'chore: update plugin registry'
           commit_author: 'audion-registry-bot <bot@users.noreply.github.com>'

@@ -68,7 +68,7 @@ jobs:
         run: node scripts/build-registry.js --mirror-ext
 
       - name: Commit and push changes
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         env:
           ACTION: ${{ inputs.action }}
           REPO_URL: ${{ inputs.repo_url }}
